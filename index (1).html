@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizca · Sudokus en papel</title>
+<meta name="description" content="Sudokus en papel para soltar el teléfono un rato. Edición Roja: 70 sudokus de bolsillo. Preventa abierta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,800;1,400;1,500&family=Square+Peg&display=swap">
+<style>
+:root{
+  --papel:#F6F2EA; --blanco:#FFFFFF; --bordo:#74121E; --rosa:#E88AAE; --celeste:#8FC7E8;
+  --azul:#1E3F9E; --esm:#286040; --pasto:#61A844; --tinta:#2A2628; --suave:#6B6366; --linea:rgba(116,18,30,.28);
+  --f-mano:"Square Peg",cursive; --f-titulo:"Playfair Display",Georgia,serif; --f-sans:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-sans);font-size:16px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bordo);outline-offset:2px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+
+/* tipografía de la marca */
+.wm{font-family:var(--f-mano);-webkit-text-stroke:.05em currentColor;line-height:.9;white-space:nowrap;color:var(--bordo)}
+.logo{position:relative;display:inline-block;margin-right:.22em}
+.logo img{position:absolute;height:.27em;width:auto;right:-.19em;top:.05em;transform:rotate(22deg)}
+.mano{font-family:var(--f-mano);line-height:1;color:var(--bordo);margin:0}
+.titulo{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.04;color:var(--bordo);margin:0}
+.ital{font-family:var(--f-titulo);font-style:italic}
+.lab{font-family:var(--f-sans);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--bordo);margin:0}
+.mk{background:linear-gradient(transparent 55%,rgba(97,168,68,.38) 55%,rgba(97,168,68,.38) 92%,transparent 92%);padding:0 .15em}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;background:var(--bordo);color:var(--papel);border:1.5px solid var(--bordo);font-family:var(--f-sans);font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0;transition:background .2s,color .2s}
+.btn:hover{background:#5c0e18}
+.btn.borde{background:transparent;color:var(--bordo)}
+.btn.borde:hover{background:var(--bordo);color:var(--papel)}
+.btn.ancho{width:100%}
+.link{font-family:var(--f-sans);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bordo);text-underline-offset:5px}
+
+/* carta (el marco doble) */
+.carta{background:var(--blanco);padding:14px;box-shadow:0 2px 3px rgba(42,38,40,.10),0 26px 46px rgba(42,38,40,.26)}
+.carta>.in{border:1.5px solid var(--bordo);padding:6px;height:100%}
+.carta>.in>.in2{border:.75px solid var(--bordo);height:100%;padding:clamp(28px,6vw,56px) clamp(20px,5vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.sombra{box-shadow:0 2px 3px rgba(42,38,40,.10),0 22px 40px rgba(42,38,40,.24)}
+
+/* cabecera */
+.aviso{background:var(--bordo);color:var(--papel);text-align:center;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;padding:9px 16px;padding-top:calc(9px + env(safe-area-inset-top,0px))}
+header{position:sticky;top:0;z-index:30;background:rgba(246,242,234,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px}
+header nav{display:flex;gap:26px}
+header nav a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bordo);padding:6px 0;border-bottom:1.5px solid transparent}
+header nav a[aria-current="page"]{border-bottom-color:var(--bordo)}
+.marca{text-decoration:none;font-size:46px;justify-self:center}
+.herr{justify-self:end;display:flex;gap:4px}
+.icono{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;color:var(--bordo);position:relative}
+.icono svg{width:24px;height:24px}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--rosa);color:var(--bordo);font-size:11px;font-weight:500;display:grid;place-items:center;padding:0 4px}
+.menu-btn{display:none}
+@media (max-width:860px){header nav{display:none}.menu-btn{display:grid}.marca{font-size:40px}}
+
+/* menú móvil y carrito */
+.velo{position:fixed;inset:0;background:rgba(42,38,40,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.velo.abierto{opacity:1;pointer-events:auto}
+.carrito{position:fixed;top:0;bottom:0;z-index:50;background:var(--papel);display:flex;flex-direction:column;transition:transform .3s ease;padding-top:env(safe-area-inset-top,0px)}
+.carrito{right:0;width:min(420px,100vw);transform:translateX(100%)}
+.carrito.abierto{transform:none}
+.carrito .top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--linea)}
+.carrito .top h2{margin:0}
+.carrito .items{flex:1;overflow:auto;padding:8px 20px}
+.carrito .pie{padding:20px;border-top:1px solid var(--linea);display:flex;flex-direction:column;gap:12px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 0;border-bottom:1px solid var(--linea)}
+.item img{width:64px}
+.item h3{margin:0;font-family:var(--f-titulo);font-style:italic;font-weight:500;font-size:18px;color:var(--bordo)}
+.item .meta{margin:2px 0 8px;font-size:13.5px;color:var(--suave)}
+.quitar{all:unset;cursor:pointer;font-size:12px;text-decoration:underline;color:var(--suave)}
+.cantidad{display:inline-flex;align-items:center;border:1.5px solid var(--bordo)}
+.cantidad button{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;color:var(--bordo);font-size:18px}
+.cantidad output{min-width:28px;text-align:center}
+.linea-total{display:flex;justify-content:space-between;gap:12px}
+.vacio{padding:40px 0;text-align:center;color:var(--suave)}
+.nota{font-size:13px;color:var(--suave);margin:0}
+
+/* ventanas */
+.ventana{display:none}
+.ventana.activa{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ventana.activa{animation:none}.carrito{transition:none}}
+.cabecera{padding:clamp(48px,8vw,88px) 0 clamp(28px,4vw,44px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cabecera .mano{font-size:clamp(40px,6vw,60px)}
+.cabecera .titulo{font-size:clamp(40px,7vw,76px)}
+.cabecera p.ital{font-family:var(--f-sans);font-style:normal;font-size:18px;margin:6px 0 0;color:var(--tinta);max-width:34em}
+
+/* inicio · hero */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;place-items:center;padding:56px 16px;background:url(img/f-amapolas.webp) center/cover}
+.hero .carta{width:min(560px,100%);transform:rotate(-1.5deg)}
+.hero .mano{font-size:clamp(44px,7vw,64px)}
+.hero .titulo{font-size:clamp(40px,7.4vw,72px)}
+.hero .ital{font-size:clamp(18px,2.4vw,22px);margin:0;color:var(--bordo)}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:6px}
+.raya{width:56px;height:1.5px;background:var(--bordo)}
+
+/* bloques */
+.bloque{padding:clamp(64px,10vw,120px) 0}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.texto{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.texto .mano{font-size:clamp(40px,5vw,56px)}
+.texto .titulo{font-size:clamp(38px,5.4vw,64px)}
+.texto p{margin:0;font-size:17px;max-width:30em}
+.tapa-box{display:grid;place-items:center;padding:clamp(28px,5vw,56px) 0}
+.tapa-box img{width:min(420px,78%);transform:rotate(-3deg)}
+.precio{font-family:var(--f-titulo);font-style:italic;font-weight:500;font-size:30px;color:var(--bordo);margin:0}
+.datos{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;margin:0;list-style:none}
+.datos li{font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--bordo)}
+@media (max-width:860px){.dos{grid-template-columns:minmax(0,1fr)}.dos .tapa-box{order:-1}}
+
+.celeste{background:var(--celeste)}
+.celeste .titulo,.celeste .mano,.celeste .lab{color:var(--bordo)}
+.niveles{border-top:1.5px solid var(--bordo);margin:0;padding:0;list-style:none}
+.niveles li{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:16px;align-items:baseline;padding:22px 0;border-bottom:1.5px solid var(--bordo)}
+.niveles b{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,44px);color:var(--bordo);line-height:1}
+.niveles span{font-family:var(--f-titulo);font-style:italic;font-size:clamp(17px,2vw,22px)}
+.paginas{position:relative;height:clamp(340px,46vw,520px)}
+.paginas img{position:absolute;width:58%}
+.paginas img:first-child{left:0;top:4%;transform:rotate(-6deg)}
+.paginas img:last-child{right:0;top:0;transform:rotate(5deg)}
+
+.bordo{background:var(--bordo);color:var(--papel)}
+.def{max-width:820px;margin-inline:auto;display:flex;flex-direction:column;gap:22px}
+.def .cab{display:flex;align-items:baseline;gap:20px;border-bottom:1.5px solid var(--papel);padding-bottom:18px}
+.def .titulo{color:var(--papel);text-transform:none;font-size:clamp(64px,11vw,128px)}
+.def .ital{font-size:clamp(22px,3vw,34px);margin:0}
+.def .mano{color:var(--papel);font-size:clamp(34px,4.6vw,48px)}
+
+.foto-lirios{background:url(img/f-lirios.webp) center/cover;padding:clamp(64px,10vw,120px) 16px;display:grid;place-items:center}
+.foto-lirios .carta{width:min(560px,100%);transform:rotate(1.5deg)}
+
+/* producto */
+.migas{font-size:13px;color:var(--suave);padding-top:28px;margin:0}
+.migas a{color:var(--suave)}
+.ficha{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:28px 0 96px;align-items:start}
+.galeria .principal{background:var(--blanco);display:grid;place-items:center;padding:clamp(20px,4vw,44px);aspect-ratio:4/5}
+.galeria .principal img{max-height:100%;width:auto;object-fit:contain}
+.galeria .pie{font-family:var(--f-titulo);font-style:italic;color:var(--suave);margin:10px 0 0}
+.miniaturas{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.miniaturas button{all:unset;cursor:pointer;flex:0 0 72px;height:90px;background:var(--blanco);display:grid;place-items:center;border:1.5px solid transparent;padding:4px}
+.miniaturas button[aria-pressed="true"]{border-color:var(--bordo)}
+.miniaturas img{max-height:100%;width:auto}
+.info{display:flex;flex-direction:column;gap:18px;position:sticky;top:96px}
+.info .mano{font-size:44px}
+.info .titulo{font-size:clamp(38px,5vw,58px)}
+.info .desc{margin:0;font-size:17px}
+.compra{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+.compra .btn{flex:1;min-width:200px}
+.agregado{min-height:1.4em;margin:0;font-family:var(--f-titulo);font-style:italic;color:var(--bordo)}
+details{border-bottom:1px solid var(--linea)}
+details:first-of-type{border-top:1px solid var(--linea)}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-size:12.5px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bordo);display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;letter-spacing:0}
+details[open] summary::after{content:"−"}
+details p,details ul{margin:0 0 16px;font-size:15.5px}
+details ul{padding-left:18px}
+@media (max-width:860px){.ficha{grid-template-columns:minmax(0,1fr)}.info{position:static}}
+
+/* checkout */
+.checkout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;padding-bottom:96px;align-items:start}
+.paso{margin-bottom:36px}
+.paso h2{display:flex;align-items:baseline;gap:12px;font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:26px;color:var(--bordo);margin:0 0 16px}
+.paso h2 span{font-family:var(--f-mano);text-transform:none;font-weight:400;font-size:34px}
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.campo{display:flex;flex-direction:column;gap:6px}
+.campo.full{grid-column:1/-1}
+.campo label{font-size:13px;font-weight:500}
+.campo input,.campo select,.campo textarea{background:var(--blanco);border:1px solid rgba(42,38,40,.22);padding:12px 14px;min-height:48px;border-radius:0;font-size:16px}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--bordo);outline-offset:-1px}
+.campo .err{font-size:12.5px;color:#B3261E}
+.opciones{display:flex;flex-direction:column;gap:10px}
+.opcion{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid rgba(42,38,40,.22);background:var(--blanco);cursor:pointer}
+.opcion:has(input:checked){border-color:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
+.opcion input{margin-top:5px;accent-color:var(--bordo)}
+.opcion b{font-weight:500;display:block}
+.opcion span{font-size:13.5px;color:var(--suave)}
+.resumen{position:sticky;top:96px}
+.resumen .in2{align-items:stretch;text-align:left;gap:12px}
+.resumen h2{margin:0;text-align:center}
+.resumen .item{grid-template-columns:52px minmax(0,1fr) auto}
+.resumen .item img{width:52px}
+.totales{display:flex;flex-direction:column;gap:8px}
+.totales .grande{font-size:18px;padding-top:10px;border-top:1px solid var(--linea)}
+@media (max-width:900px){.checkout{grid-template-columns:1fr;gap:28px}.resumen{position:static;order:-1}.campos{grid-template-columns:1fr}}
+
+.confirmado{max-width:640px;margin:0 auto;padding:56px 0 96px}
+.pedido-txt{text-align:left;background:var(--papel);border:1px solid var(--linea);padding:18px;font-size:14px;white-space:pre-wrap;user-select:all;width:100%}
+.confirmado .acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* jugar */
+.juego{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start;padding-bottom:96px}
+.selector{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.selector button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--blanco);padding:14px 18px;border:1px solid var(--linea)}
+.selector button[aria-pressed="true"]{border-color:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
+.selector b{font-family:var(--f-titulo);font-style:italic;font-weight:500;font-size:20px;color:var(--bordo)}
+.selector small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+.tablero-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tablero-head{width:min(100%,460px);display:flex;justify-content:space-between;align-items:baseline}
+.tablero-head .n{font-family:var(--f-titulo);font-style:italic;font-size:24px;color:var(--bordo)}
+.tablero{width:min(100%,460px);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);border:2.5px solid var(--tinta);background:#fff;user-select:none}
+.celda{all:unset;display:grid;place-items:center;font-size:clamp(15px,3.6vw,21px);font-variant-numeric:tabular-nums;border-right:1px solid #D6D0D3;border-bottom:1px solid #D6D0D3;cursor:pointer;color:var(--azul)}
+.celda.dada{color:var(--tinta);font-weight:500;cursor:default}
+.celda:nth-child(9n){border-right:0}
+.celda:nth-child(9n+3),.celda:nth-child(9n+6){border-right:2.5px solid var(--tinta)}
+.celda:nth-child(n+19):nth-child(-n+27),.celda:nth-child(n+46):nth-child(-n+54){border-bottom:2.5px solid var(--tinta)}
+.celda:nth-child(n+73){border-bottom:0}
+.celda.vecina{background:rgba(143,199,232,.22)}
+.celda.igual{background:rgba(232,138,174,.28)}
+.celda.sel{background:rgba(232,138,174,.55)}
+.celda.choca{color:#C2263A;background:#FBE3E5}
+.celda:focus-visible{outline:2px solid var(--bordo);outline-offset:-2px}
+.teclado{width:min(100%,460px);display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.teclado button{all:unset;cursor:pointer;text-align:center;min-height:46px;display:grid;place-items:center;border:1px solid var(--linea);background:var(--blanco);font-size:17px;color:var(--bordo)}
+.teclado button:hover{border-color:var(--bordo)}
+.teclado .borrar{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.estado{min-height:1.6em;font-family:var(--f-titulo);font-style:italic;color:var(--bordo);font-size:18px;text-align:center;margin:0}
+.coronas{display:inline-flex;gap:3px;color:var(--bordo)}
+.coronas svg{width:18px;height:15px}
+@media (max-width:900px){.juego{grid-template-columns:1fr;gap:24px}}
+@media (max-width:440px){.teclado{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* técnicas */
+.tecnica{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-bottom:96px}
+.ideas{display:grid;grid-template-columns:auto 1fr;gap:26px 22px;align-items:start}
+.ideas .mano{font-size:40px;white-space:nowrap}
+.ideas p{margin:0;font-family:var(--f-sans);font-size:18px;line-height:1.6;padding-left:20px;border-left:3px solid var(--celeste)}
+.ideas p.r{border-left-color:var(--rosa)}
+.ideas b{font-weight:500;color:var(--bordo)}
+.fila-ej{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2px solid var(--tinta);background:#fff;position:relative}
+.fila-ej div{aspect-ratio:1;border-right:1px solid #D6D0D3;position:relative;display:grid;place-items:center;font-size:clamp(16px,2.6vw,24px)}
+.fila-ej div:last-child{border-right:0}
+.fila-ej div:nth-child(3),.fila-ej div:nth-child(6){border-right:2px solid var(--tinta)}
+.fila-ej .par{background:rgba(97,168,68,.35)}
+.fila-ej .ok{background:rgba(232,138,174,.4)}
+.fila-ej .c{position:absolute;inset:3px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));font-size:clamp(8px,1.2vw,12px);font-weight:500;color:var(--azul);line-height:1}
+.fila-ej .c span{display:grid;place-items:center}
+.fila-ej .c s{color:var(--bordo);text-decoration-thickness:2px}
+.fila-ej .seis{font-family:var(--f-mano);font-size:clamp(28px,4vw,44px);color:var(--bordo);-webkit-text-stroke:.03em var(--bordo)}
+.pasos-ej{display:flex;flex-direction:column;gap:18px}
+.pasos-ej .mano{font-size:30px;color:var(--esm)}
+.pasos-ej{min-width:0}
+@media (max-width:860px){.tecnica{grid-template-columns:minmax(0,1fr)}.ideas{grid-template-columns:1fr;gap:8px}.ideas p{margin-bottom:18px}.ideas .mano{white-space:normal}}
+
+/* la idea / ayuda */
+.texto-largo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,72px);padding-bottom:96px;align-items:start}
+.texto-largo p{margin:0 0 16px;font-size:18px;max-width:32em}
+.faq{max-width:780px;margin-inline:auto;padding-bottom:96px}
+.faq h2{font-family:var(--f-mano);font-weight:400;font-size:40px;color:var(--bordo);margin:36px 0 6px}
+.faq summary{text-transform:none;letter-spacing:0;font-family:var(--f-sans);font-weight:500;font-size:18px;color:var(--tinta)}
+@media (max-width:860px){.texto-largo{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--bordo);color:var(--papel);padding-bottom:env(safe-area-inset-bottom,0px)}
+footer .wrap{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:32px;padding-block:56px}
+footer .wm{color:var(--papel);font-size:60px}
+footer h4{margin:0 0 12px;font-weight:500;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase}
+footer a{display:block;text-decoration:none;font-size:14.5px;padding:3px 0;opacity:.85}
+footer a:hover{opacity:1}
+footer p{font-size:14.5px;margin:12px 0 0;max-width:22em;opacity:.85}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(249,243,228,.25);padding-top:20px;font-size:12.5px;opacity:.7;margin:0}
+@media (max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+
+/* ===== v3: papel cuadriculado, libro 3D, animaciones ===== */
+.cuadri{background:var(--blanco)}
+header .wrap{grid-template-columns:1fr auto 1fr}
+.nav-izq,.nav-der{display:flex;gap:26px;align-items:center}
+.nav-der{justify-content:flex-end}
+.nav-der a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bordo);padding:6px 0;border-bottom:1.5px solid transparent}
+.nav-der a[aria-current="page"]{border-bottom-color:var(--bordo)}
+.subnav{display:none}
+@media (max-width:860px){
+  header .wrap{grid-template-columns:44px 1fr 44px;min-height:62px}
+  .nav-izq a,.nav-der a{display:none}
+  header .nav-izq{display:flex!important}
+  .marca{font-size:40px}
+  .subnav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px;justify-content:flex-start}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a{flex:0 0 auto;text-decoration:none;font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--bordo);padding:4px 0;border-bottom:1.5px solid transparent}
+  .subnav a[aria-current="page"]{border-bottom-color:var(--bordo)}
+}
+
+/* hero */
+.hero3{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.hero3 .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero3 .mano{font-size:clamp(34px,4.4vw,48px)}
+.hero3 h1{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;color:var(--bordo);font-size:clamp(46px,7.2vw,96px);line-height:.98;letter-spacing:.01em;margin:10px 0 22px}
+.hero3 .bajada{font-size:clamp(17px,1.6vw,20px);line-height:1.65;max-width:30em;margin:0 0 28px}
+.hero3 .acciones{display:flex;flex-wrap:wrap;gap:12px}
+.hero3 .confianza{margin:22px 0 0;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+@media (max-width:860px){.hero3 .wrap{grid-template-columns:minmax(0,1fr)}.hero3 .escena{order:-1}}
+
+/* libro 3D */
+.escena{display:grid;place-items:center;perspective:1400px;min-height:clamp(380px,48vw,560px);position:relative;touch-action:pan-y}
+.libro3d{--w:clamp(210px,22vw,300px);--h:calc(var(--w) * 1.417);--g:22px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-28deg));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.flota{animation:flota 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes flota{0%,100%{transform:translateY(0) rotateZ(-1deg)}50%{transform:translateY(-14px) rotateZ(1deg)}}
+.libro3d>div{position:absolute;backface-visibility:hidden}
+.libro3d .frente{inset:0;background:url(img/tapa.jpg) center/cover;transform:translateZ(calc(var(--g)/2));border-radius:2px 5px 5px 2px;box-shadow:inset 3px 0 6px rgba(0,0,0,.25)}
+.libro3d .frente::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.0) 40%,rgba(255,255,255,.18) 52%,rgba(255,255,255,0) 64%);border-radius:inherit}
+.libro3d .atras{inset:0;background:url(img/contratapa.jpg) center/cover;transform:rotateY(180deg) translateZ(calc(var(--g)/2));border-radius:5px 2px 2px 5px}
+.libro3d .lomo{top:0;left:calc(var(--g)/-2);width:var(--g);height:100%;background:linear-gradient(90deg,#4d0b14,#74121E 40%,#5c0e18);transform:rotateY(-90deg)}
+.libro3d .canto{top:2px;left:calc(var(--w) - var(--g)/2 - 3px);width:var(--g);height:calc(100% - 4px);background:repeating-linear-gradient(90deg,#f7f2e6 0 1px,#e4dccb 1px 2px);transform:rotateY(90deg)}
+.libro3d .arriba{left:0;top:calc(var(--g)/-2 + 2px);width:calc(100% - 3px);height:var(--g);background:repeating-linear-gradient(0deg,#f7f2e6 0 1px,#e4dccb 1px 2px);transform:rotateX(90deg)}
+.libro3d .abajo{left:0;bottom:calc(var(--g)/-2 + 2px);width:calc(100% - 3px);height:var(--g);background:#e4dccb;transform:rotateX(-90deg)}
+.sombra-piso{position:absolute;bottom:4%;left:50%;width:58%;height:28px;margin-left:-29%;border-radius:50%;background:radial-gradient(rgba(42,38,40,.28),transparent 70%);animation:sombra 6s ease-in-out infinite;pointer-events:none}
+@keyframes sombra{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.86);opacity:.6}}
+.pista{position:absolute;bottom:0;left:0;right:0;text-align:center;font-family:var(--f-mano);font-size:26px;color:var(--bordo);opacity:.8}
+
+/* cinta que corre */
+.cinta{background:var(--bordo);color:var(--papel);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(249,243,228,.2)}
+.cinta .pista-cinta{display:inline-flex;gap:48px;animation:corre 32s linear infinite;padding-left:48px}
+.cinta span{font-family:var(--f-titulo);font-style:italic;font-size:clamp(20px,2.4vw,28px)}
+.cinta span:nth-child(even){font-family:var(--f-mano);font-style:normal;font-size:clamp(26px,3vw,36px);color:var(--rosa)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* para los días en que */
+.dias{padding:clamp(72px,10vw,130px) 0}
+.dias .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px);align-items:start}
+.dias h2{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;color:var(--bordo);font-size:clamp(38px,5.4vw,70px);line-height:1;margin:8px 0 0;position:sticky;top:120px}
+.dias ul{list-style:none;margin:0;padding:0}
+.dias li{font-family:var(--f-sans);font-weight:500;font-size:clamp(19px,2vw,25px);line-height:1.4;padding:22px 0;border-bottom:1.5px solid var(--linea);display:grid;grid-template-columns:56px 1fr;align-items:baseline}
+.dias li b{font-family:var(--f-mano);font-weight:400;color:var(--rosa);font-size:1.3em}
+.dias .cierre{font-family:var(--f-sans);font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--bordo);margin:28px 0 0}
+@media (max-width:860px){.dias .wrap{grid-template-columns:minmax(0,1fr)}.dias h2{position:static}}
+
+/* libro abierto */
+.adentro{padding:clamp(72px,10vw,130px) 0;background:var(--celeste)}
+.adentro .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,6vw,80px);align-items:center}
+.abierto-wrap{perspective:1800px;display:grid;place-items:center;padding:20px 0}
+.spread{display:flex;width:min(100%,560px);aspect-ratio:1.42;position:relative;transform:rotateX(14deg);transform-style:preserve-3d}
+.spread .pag{flex:1;background:#FBF8F1 center/contain no-repeat;box-shadow:0 18px 40px rgba(30,40,60,.25)}
+.spread .izq{background-image:url(img/interior-pausa.jpg);transform-origin:right center;transform:rotateY(0);transition:transform 1.4s cubic-bezier(.3,.7,.2,1) .2s;border-radius:4px 0 0 4px;position:relative;z-index:2}
+.spread .der{background-image:url(img/interior-sudoku.jpg);border-radius:0 4px 4px 0}
+.spread .izq::after,.spread .der::before{content:"";position:absolute;top:0;bottom:0;width:28px;pointer-events:none}
+.spread .izq::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12))}
+.spread .der{position:relative}
+.spread .der::before{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.10))}
+.spread.cerrado .izq{transform:rotateY(178deg)}
+.spread .tapa-int{position:absolute;inset:0 50% 0 0;background:url(img/tapa.jpg) center/cover;backface-visibility:hidden;transform:rotateY(180deg);border-radius:4px 0 0 4px}
+.adentro .titulo{font-size:clamp(36px,4.8vw,60px)}
+.adentro .mano{font-size:clamp(36px,4.4vw,48px)}
+.adentro p{font-size:17px;margin:0}
+.niveles-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+.niveles-mini div{background:var(--blanco);padding:16px 12px;text-align:center;border:1.5px solid var(--bordo)}
+.niveles-mini b{display:block;font-family:var(--f-titulo);font-weight:800;font-size:34px;color:var(--bordo);line-height:1}
+.niveles-mini small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bordo)}
+.niveles-mini .coronas{justify-content:center;display:flex;margin-bottom:8px}
+@media (max-width:860px){.adentro .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* por qué */
+.porque{padding:clamp(72px,10vw,130px) 0}
+.porque .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px}
+.porque .carta>.in>.in2{align-items:flex-start;text-align:left;gap:12px;padding:30px 26px}
+.porque h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;color:var(--bordo);font-size:24px;line-height:1.1;margin:0}
+.porque p{margin:0;font-size:16px}
+.porque .num{font-family:var(--f-mano);font-size:40px;color:var(--rosa);line-height:.8}
+@media (max-width:860px){.porque .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* probá uno */
+.proba{padding:clamp(64px,9vw,110px) 0}
+.proba .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.mini-grilla{width:min(100%,400px);aspect-ratio:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:2.5px solid var(--tinta);background:#fff;justify-self:center;transform:rotate(-2.5deg);box-shadow:0 18px 40px rgba(42,38,40,.18)}
+.mini-grilla span{display:grid;place-items:center;font-size:clamp(13px,2vw,19px);border-right:1px solid #D6D0D3;border-bottom:1px solid #D6D0D3;color:var(--tinta);font-weight:500}
+.mini-grilla span:nth-child(9n){border-right:0}
+.mini-grilla span:nth-child(9n+3),.mini-grilla span:nth-child(9n+6){border-right:2.5px solid var(--tinta)}
+.mini-grilla span:nth-child(n+19):nth-child(-n+27),.mini-grilla span:nth-child(n+46):nth-child(-n+54){border-bottom:2.5px solid var(--tinta)}
+.mini-grilla span.lapiz{font-family:var(--f-mano);color:var(--azul);font-size:clamp(20px,3vw,30px);font-weight:400;opacity:0;transition:opacity .5s}
+.mini-grilla.en span.lapiz{opacity:1}
+@media (max-width:860px){.proba .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* aparición al bajar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.flota,.sombra-piso,.cinta .pista-cinta{animation:none}.spread .izq{transition:none}}
+
+/* ficha con libro 3D */
+.galeria .escena{min-height:clamp(420px,50vw,600px);background:var(--blanco);cursor:grab}
+.galeria .escena:active{cursor:grabbing}
+
+.caja{background:var(--blanco);padding:28px;border:1px solid rgba(42,38,40,.12)}
+.bloq{padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.bloq.rosa{background:#F6D3DF}.bloq.cel{background:#D5E9F5}.bloq.ver{background:#DCEBD3}
+.porque .bloq h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;color:var(--bordo);font-size:24px;line-height:1.1;margin:0}
+.porque .bloq p{margin:0;font-size:16.5px}
+.porque .bloq .num{font-family:var(--f-mano);font-size:46px;color:var(--bordo);line-height:.8}
+/* técnicas */
+.tec-band{background:var(--bordo);color:var(--papel);padding:clamp(64px,9vw,110px) 0}
+.tec-band .titulo{color:var(--papel);font-size:clamp(36px,5vw,62px)}
+.tec-band .mano{color:var(--rosa);font-size:clamp(34px,4.4vw,46px)}
+.tec-lista{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(249,243,228,.3)}
+.tec-lista li{border-bottom:1px solid rgba(249,243,228,.3)}
+.tec-lista a,.indice button{all:unset;cursor:pointer;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:22px 0;width:100%;box-sizing:border-box}
+.tec-lista .n,.indice .n{font-family:var(--f-mano);font-size:44px;line-height:.8}
+.tec-lista b,.indice b{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);letter-spacing:.01em}
+.tec-lista small,.indice small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.tec-lista .fl,.indice .fl{font-size:22px}
+.indice{list-style:none;margin:0 auto 24px;padding:0;max-width:860px;border-top:1.5px solid var(--bordo)}
+.indice li{border-bottom:1.5px solid var(--bordo)}
+.indice button{color:var(--bordo)}
+.indice button:hover b,.tec-lista a:hover b{text-decoration:underline;text-underline-offset:6px}
+.indice small{color:var(--tinta)}
+.tec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(56px,8vw,96px) 0;border-top:1.5px solid var(--linea);scroll-margin-top:140px}
+.tec .num{font-family:var(--f-mano);font-size:64px;color:var(--rosa);line-height:.8}
+.tec h2{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;color:var(--bordo);font-size:clamp(34px,4.6vw,56px);line-height:1;margin:6px 0 10px}
+.tec .tag{display:inline-block;font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;background:#D5E9F5;color:var(--bordo);margin-bottom:16px}
+.tec p{font-size:17.5px;margin:0 0 14px;max-width:32em}
+.tec .ej img{width:100%;background:#fff;padding:18px;box-shadow:0 14px 34px rgba(42,38,40,.12)}
+.tec .ej .mano{font-size:30px;color:var(--esm);margin:16px 0 8px}
+@media (max-width:860px){.tec{grid-template-columns:minmax(0,1fr)}}
+.precio .preventa{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 12px;border:1.5px solid currentColor;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.aviso-preventa{margin:-6px 0 0;font-size:14px;line-height:1.55;opacity:.85;max-width:44ch}
+.opcion .reco{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--bordo);color:#fff;vertical-align:middle;font-weight:500}
+#err-entrega{color:#B3261E;font-size:13px}
+.calc-envio label{display:block;font-size:13px;margin-bottom:6px}
+.calc-fila{display:flex;gap:8px}
+.calc-fila input{flex:1;min-width:0;padding:12px 14px;border:1px solid var(--linea);background:#fff;font:inherit}
+.btn-sec{padding:0 18px;border:1.5px solid var(--bordo);background:transparent;color:var(--bordo);font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.calc-res{margin-top:10px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.calc-res .l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea)}
+.calc-envio{margin-top:22px}
+.paso .calc-envio{margin-top:0}
+.opcion > div{flex:1;min-width:0}
+.opcion b{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.precio-op{margin-left:auto;font-weight:600;color:var(--bordo)}
+#err-cp{color:#B3261E;font-size:13px;display:block;margin-top:6px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cr" viewBox="0 0 24 19"><path d="M2 14V5l5.2 4.4L12 2l4.8 7.4L22 5v9z"/><circle cx="2" cy="3.6" r="1.7"/><circle cx="12" cy="1.7" r="1.7"/><circle cx="22" cy="3.6" r="1.7"/><rect x="1.4" y="15.4" width="21.2" height="3.2" rx="1.4"/></symbol>
+  <symbol id="cr-o" viewBox="0 0 24 19"><path d="M2.8 13.4V6.6l4.6 3.8L12 3.6l4.6 6.8 4.6-3.8v6.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="2.4" cy="3.8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="1.9" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="21.6" cy="3.8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="15.6" width="20" height="2.6" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+  <symbol id="bolsa" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<div class="aviso">Preventa abierta · Envíos a todo el país</div>
+<header>
+  <div class="wrap">
+    <nav class="nav-izq" aria-label="Principal">
+      <a href="#libro">El libro</a>
+      <a href="#jugar">Jugar</a>
+      <a href="#tecnicas">Técnicas</a>
+    </nav>
+    <a class="marca wm" href="#inicio" aria-label="Pizca, inicio"><span class="logo">pizca<img src="img/corona-bordo.png" alt=""></span></a>
+    <div class="nav-der">
+      <a href="#la-idea">La idea</a>
+      <a href="#ayuda">Envíos y pagos</a>
+      <button class="icono" id="abrir-carrito" aria-label="Abrir carrito"><svg aria-hidden="true"><use href="#bolsa"/></svg><span class="badge" id="badge" hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="subnav" aria-label="Secciones">
+    <a href="#inicio">Inicio</a><a href="#libro">El libro</a><a href="#jugar">Jugar</a><a href="#tecnicas">Técnicas</a><a href="#la-idea">La idea</a><a href="#ayuda">Envíos y pagos</a>
+  </nav>
+</header>
+
+<div class="velo" id="velo"></div>
+<aside class="carrito" id="carrito" aria-label="Carrito">
+  <div class="top"><h2 class="titulo" style="font-size:24px">Tu carrito</h2><button class="icono" id="cerrar-carrito" aria-label="Cerrar carrito"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+  <div class="items" id="carrito-items"></div>
+  <div class="pie" id="carrito-pie">
+    <div class="linea-total"><span>Subtotal</span><b id="carrito-subtotal"></b></div>
+    <p class="nota">El envío lo calculamos cuando coordinamos.</p>
+    <a class="btn ancho" href="#checkout">Finalizar compra</a>
+    <button class="link" id="seguir" style="all:unset;cursor:pointer;text-align:center;font-size:13px;text-decoration:underline">Seguir mirando</button>
+  </div>
+</aside>
+
+<main>
+
+<!-- INICIO -->
+<section class="ventana" data-v="inicio" aria-label="Inicio">
+  <div class="hero3 cuadri">
+    <div class="wrap">
+      <div>
+        <p class="mano rv">(un cuadernito para soltar el teléfono)</p>
+        <h1 class="rv d1">Menos pantalla, más papel.</h1>
+        <p class="bajada rv d2">Hice un libro de sudokus chiquito, para que viva en tu cartera. Son 70 sudokus en tres niveles, con unas pausas que te enseñan a destrabarte. Es lo que agarro cuando quiero dejar de pensar en todo un rato.</p>
+        <div class="acciones rv d3"><a class="btn" href="#libro">Reservá el tuyo · <span data-precio></span></a><a class="btn borde" href="#jugar">Probá uno</a></div>
+        <p class="confianza rv d4">Preventa abierta · Envíos a todo el país · Retiro en Pilar</p>
+      </div>
+      <div class="escena" data-escena><div class="flota"><div class="libro3d" data-libro><div class="atras"></div><div class="lomo"></div><div class="canto"></div><div class="arriba"></div><div class="abajo"></div><div class="frente"></div></div></div><div class="sombra-piso"></div></div>
+    </div>
+  </div>
+
+  <div class="cinta" aria-hidden="true"><div class="pista-cinta"><span>70 sudokus</span><span>(en preventa)</span><span>tres niveles</span><span>(con lápiz)</span><span>tamaño bolsillo</span><span>(sin notificaciones)</span><span>pausas con técnicas</span><span>(un rato para vos)</span><span>70 sudokus</span><span>(en preventa)</span><span>tres niveles</span><span>(con lápiz)</span><span>tamaño bolsillo</span><span>(sin notificaciones)</span><span>pausas con técnicas</span><span>(un rato para vos)</span></div></div>
+
+  <div class="dias">
+    <div class="wrap">
+      <div><p class="mano rv">(¿para quién es?)</p><h2 class="rv d1">Pizca es para los días en que…</h2></div>
+      <div>
+        <ul>
+          <li class="rv"><b>i.</b>la cabeza te sigue andando aunque el día ya terminó.</li>
+          <li class="rv d1"><b>ii.</b>scrolleaste una hora y no te acordás de nada.</li>
+          <li class="rv d2"><b>iii.</b>estás en el tren, en una sala de espera o en un café.</li>
+          <li class="rv d3"><b>iv.</b>querés un rato tuyo que no sea otra pantalla.</li>
+        </ul>
+        <p class="cierre rv">Para esos ratos está el sudoku.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="adentro">
+    <div class="wrap">
+      <div class="abierto-wrap"><div class="spread cerrado" data-spread><div class="pag izq"><div class="tapa-int"></div></div><div class="pag der"></div></div></div>
+      <div class="texto">
+        <p class="mano rv">(qué trae)</p>
+        <h2 class="titulo rv d1">Adentro del libro</h2>
+        <p class="rv d2">Un sudoku por página, con su nivel marcado en coronas. Antes de los niveles medio y difícil hay una pausa que te enseña una técnica, y al final están todas las soluciones.</p>
+        <div class="niveles-mini rv d3">
+          <div><span class="coronas" data-nivel="1"></span><b>16</b><small>Fáciles</small></div>
+          <div><span class="coronas" data-nivel="2"></span><b>36</b><small>Medios</small></div>
+          <div><span class="coronas" data-nivel="3"></span><b>16</b><small>Difíciles</small></div>
+        </div>
+        <ul class="datos rv d4"><li>Tamaño B6 · 12,7 × 18 cm</li><li>80 páginas</li></ul>
+        <a class="btn rv d4" href="#libro">Ver el libro</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="porque cuadri">
+    <div class="wrap">
+      <p class="mano rv" style="text-align:center">(preguntas que nos hacen)</p>
+      <h2 class="titulo rv d1" style="text-align:center;font-size:clamp(36px,5vw,62px)">¿Por qué un sudoku?</h2>
+      <div class="grid">
+        <div class="bloq rosa rv"><span class="num">1.</span><h3>Una sola cosa en qué pensar</h3><p>Mientras buscás dónde va el 7, la cabeza deja de saltar entre mil temas. Es lo más parecido a una pausa de verdad.</p></div>
+        <div class="bloq cel rv d1"><span class="num">2.</span><h3>¿Por qué en papel?</h3><p>Porque el lápiz no te manda notificaciones. Lo abrís, jugás un rato y lo guardás. Sin anuncios y sin “un video más”.</p></div>
+        <div class="bloq ver rv d2"><span class="num">3.</span><h3>¿Y si me trabo?</h3><p>No hace falta adivinar ni saber trucos: todos tienen una sola solución, y las pausas te explican cómo destrabarte.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proba">
+    <div class="wrap">
+      <div class="mini-grilla" data-mini aria-hidden="true"><span class="lapiz">3</span><span>4</span><span class="lapiz">7</span><span class="lapiz">1</span><span>5</span><span></span><span></span><span></span><span></span><span class="lapiz">1</span><span class="lapiz">2</span><span class="lapiz">6</span><span>3</span><span></span><span>7</span><span></span><span></span><span></span><span>8</span><span>9</span><span class="lapiz">5</span><span class="lapiz">2</span><span></span><span>6</span><span>3</span><span>7</span><span>1</span><span></span><span></span><span></span><span>8</span><span>6</span><span></span><span>9</span><span>1</span><span></span><span>2</span><span></span><span></span><span></span><span></span><span>1</span><span></span><span></span><span>4</span><span></span><span></span><span>9</span><span></span><span></span><span></span><span>8</span><span></span><span></span><span>4</span><span></span><span>8</span><span>9</span><span></span><span></span><span></span><span></span><span></span><span></span><span>3</span><span></span><span>4</span><span></span><span></span><span>6</span><span></span><span>5</span><span>5</span><span>7</span><span>2</span><span></span><span></span><span>3</span><span></span><span></span><span></span></div>
+      <div class="texto">
+        <p class="mano rv">(¿probás uno?)</p>
+        <h2 class="titulo rv d1">El N.º 1 del libro, acá</h2>
+        <p class="rv d2">Antes de comprarlo, probá cómo se siente. Te dejamos un fácil, un medio y un difícil para jugar desde el celu. Igual, en papel es mejor.</p>
+        <a class="btn borde rv d3" href="#jugar">Jugar uno</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tec-band">
+    <div class="wrap">
+      <p class="mano rv">(¿te trabaste?)</p>
+      <h2 class="titulo rv d1">Técnicas para destrabarte</h2>
+      <ul class="tec-lista">
+        <li class="rv"><a href="#tecnicas" data-tec="t1"><span class="n">1.</span><span><b>Único candidato</b><br><small>Para arrancar</small></span><span class="fl">→</span></a></li>
+        <li class="rv d1"><a href="#tecnicas" data-tec="t2"><span class="n">2.</span><span><b>Fila y columna</b><br><small>La que destraba los difíciles</small></span><span class="fl">→</span></a></li>
+        <li class="rv d2"><a href="#tecnicas" data-tec="t3"><span class="n">3.</span><span><b>La pareja</b><br><small>Con lápiz, para cuando nada sale</small></span><span class="fl">→</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EL LIBRO -->
+<section class="ventana" data-v="libro" aria-label="Sudokus Edición Roja">
+  <div class="wrap">
+    <p class="migas"><a href="#inicio">Inicio</a> / Sudokus Edición Roja</p>
+    <div class="ficha">
+      <div class="galeria">
+        <div class="escena" data-escena data-arrastre><div class="flota"><div class="libro3d" data-libro><div class="atras"></div><div class="lomo"></div><div class="canto"></div><div class="arriba"></div><div class="abajo"></div><div class="frente"></div></div></div><div class="sombra-piso"></div><p class="pista" id="pista-giro">(arrastralo para girarlo)</p></div>
+        <div class="principal" id="gal-principal" hidden><img id="gal-img" src="img/tapa.jpg" alt="Tapa"></div>
+        <p class="pie" id="gal-pie">El libro, en 3D</p>
+        <div class="miniaturas" id="miniaturas" role="group" aria-label="Fotos"></div>
+      </div>
+      <div class="info">
+        <p class="mano">(lo primero que sale)</p>
+        <h1 class="titulo">Sudokus<br>Edición Roja</h1>
+        <p class="precio"><span data-precio></span> <span class="preventa">Preventa</span></p>
+        <p class="aviso-preventa">Estamos imprimiendo la primera tirada. Reservás el tuyo ahora y te avisamos por mail cuando sale para despacharlo o coordinar el retiro.</p>
+        <p class="desc">Un libro para jugar en papel. Dejá el teléfono, agarrá un lápiz y regalate un rato. Todos tienen una sola solución y se resuelven sin adivinar: la dificultad la da el tiempo, no los trucos.</p>
+        <ul class="datos"><li><span class="coronas" data-nivel="1"></span> 16 fáciles</li><li><span class="coronas" data-nivel="2"></span> 36 medios</li><li><span class="coronas" data-nivel="3"></span> 18 difíciles</li></ul>
+        <div class="compra">
+          <div class="cantidad" aria-label="Cantidad"><button id="menos" aria-label="Uno menos">−</button><output id="cant">1</output><button id="mas" aria-label="Uno más">+</button></div>
+          <button class="btn" id="agregar">Reservar</button>
+        </div>
+        <p class="agregado" id="agregado" role="status"></p>
+        <div class="calc-envio">
+          <label for="cp-ficha">Calculá el envío</label>
+          <div class="calc-fila"><input id="cp-ficha" inputmode="numeric" maxlength="8" placeholder="Tu código postal"><button type="button" class="btn-sec" id="calc-ficha">Calcular</button></div>
+          <div class="calc-res" id="res-ficha"></div>
+        </div>
+        <div>
+          <details open><summary>Detalles</summary><ul><li>Tamaño B6 · 12,7 × 18 cm · 80 páginas</li><li>70 sudokus: 16 fáciles, 36 medios, 18 difíciles</li><li>Pausas con técnicas antes de los niveles medio y difícil</li><li>Soluciones al final</li></ul></details>
+          <details><summary>Envíos</summary><p>Por Correo Argentino a todo el país. A sucursal: AMBA $6.500, resto del país $9.000. A domicilio: AMBA $10.000, resto del país $13.000. Retiro en Pilar, gratis. Si pedís más de un libro, van en el mismo paquete y pagás un solo envío.</p></details>
+          <details><summary>Pagos</summary><p>Solo por transferencia. Cuando nos llega tu pedido te mandamos el alias por mail.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="ventana" data-v="checkout" aria-label="Finalizar compra">
+  <div class="wrap">
+    <div class="cabecera"><p class="mano">(casi listo)</p><h1 class="titulo">Tu reserva</h1></div>
+    <div id="checkout-vacio" class="vacio" hidden><p>Tu carrito está vacío.</p><p style="margin-top:18px"><a class="btn" href="#libro">Ver el libro</a></p></div>
+    <form class="checkout" id="form" novalidate>
+      <div>
+        <div class="paso">
+          <h2><span>(1)</span>Tus datos</h2>
+          <div class="campos">
+            <div class="campo"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" required><span class="err"></span></div>
+            <div class="campo"><label for="f-tel">Celular</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required><span class="err"></span></div>
+            <div class="campo full"><label for="f-mail">Email</label><input id="f-mail" name="mail" type="email" autocomplete="email" required><span class="err"></span></div>
+          </div>
+        </div>
+        <div class="paso">
+          <h2><span>(2)</span>Entrega</h2>
+          <div class="calc-envio" style="margin-bottom:16px">
+            <label for="f-cp">Tu código postal</label>
+            <div class="calc-fila"><input id="f-cp" name="cp" autocomplete="postal-code" inputmode="numeric" maxlength="8" placeholder="Ej: 1669"><button type="button" class="btn-sec" id="calc-checkout">Calcular</button></div>
+            <span class="err" id="err-cp"></span>
+          </div>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="entrega" value="Envío a sucursal" required><div><b>Envío a sucursal de Correo Argentino <em class="reco">Recomendado</em> <span class="precio-op" data-op="sucursal"></span></b><span>Lo retirás en la sucursal que elijas. De 2 a 5 días hábiles después del despacho.</span></div></label>
+            <label class="opcion"><input type="radio" name="entrega" value="Envío a domicilio"><div><b>Envío a domicilio <span class="precio-op" data-op="domicilio"></span></b><span>Correo Argentino a tu casa. De 2 a 5 días hábiles después del despacho.</span></div></label>
+            <label class="opcion"><input type="radio" name="entrega" value="Retiro en Pilar"><div><b>Retiro en Pilar <span class="precio-op">Gratis</span></b><span>Coordinamos día y lugar por mail.</span></div></label>
+          </div>
+          <p class="err" id="err-entrega" style="margin:8px 0 0"></p>
+          <div class="campos" id="campos-envio" style="margin-top:16px">
+            <div class="campo full" id="campo-dir"><label for="f-dir">Calle, número, piso y depto.</label><input id="f-dir" name="dir" autocomplete="street-address"><span class="err"></span></div>
+            <div class="campo full" id="campo-suc"><label for="f-suc">Sucursal que te queda cómoda (opcional)</label><input id="f-suc" name="suc" placeholder="Ej: Sucursal Palermo, Av. Santa Fe 3000"><span class="err"></span></div>
+            <div class="campo"><label for="f-loc">Localidad</label><input id="f-loc" name="loc" autocomplete="address-level2"><span class="err"></span></div>
+            <div class="campo full"><label for="f-prov">Provincia</label><select id="f-prov" name="prov" autocomplete="address-level1"><option value="">Elegí una</option></select><span class="err"></span></div>
+          </div>
+        </div>
+        <div class="paso">
+          <h2><span>(3)</span>Pago</h2>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="pago" value="Transferencia" checked><div><b>Transferencia</b><span>Por ahora solo trabajamos con transferencia. Te mandamos el alias por mail al confirmar el pedido.</span></div></label>
+          </div>
+          <div class="campo full" style="margin-top:16px"><label for="f-nota">Nota (opcional)</label><textarea id="f-nota" name="nota" placeholder="Si es para regalar, contanos."></textarea></div>
+        </div>
+      </div>
+      <aside class="resumen caja"><div class="in2" style="display:flex;flex-direction:column;gap:12px">
+        <h2 class="titulo" style="font-size:26px">Resumen</h2>
+        <div id="resumen-items"></div>
+        <div class="totales">
+          <div class="linea-total"><span>Subtotal</span><b id="r-sub"></b></div>
+          <div class="linea-total"><span>Envío</span><span id="r-envio">Elegí la entrega</span></div>
+          <div class="linea-total grande"><span>Total</span><b id="r-total"></b></div>
+        </div>
+        <button class="btn ancho" type="submit" id="confirmar">Confirmar reserva</button>
+        <p class="nota" id="nota-envio">Es una preventa: te escribimos por mail con el alias para transferir y te avisamos cuando sale el libro.</p>
+      </div></aside>
+    </form>
+  </div>
+</section>
+
+<!-- CONFIRMADO -->
+<section class="ventana" data-v="pedido-listo" aria-label="Pedido recibido">
+  <div class="wrap confirmado">
+    <div class="caja" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
+      <p class="mano" id="listo-mano">(¡gracias!)</p>
+      <h1 class="titulo" style="font-size:clamp(34px,5vw,52px)" id="listo-tit">Recibimos tu pedido</h1>
+      <p class="ital" style="margin:0;font-size:19px" id="listo-txt">Te escribimos por mail con el alias para transferir. Cuando sale el libro, te avisamos.</p>
+      <div class="pedido-txt" id="pedido-txt"></div>
+      <div class="acciones" id="listo-acciones"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JUGAR -->
+<section class="ventana" data-v="jugar" aria-label="Jugar">
+  <div class="wrap">
+    <div class="cabecera"><p class="mano">(¿probás uno?)</p><h1 class="titulo">Tres del libro</h1><p class="ital">Un fácil, un medio y un difícil. Tocá una casilla y elegí un número.</p></div>
+    <div class="juego">
+      <div>
+        <p class="lab">Elegí uno</p>
+        <div class="selector" id="selector"></div>
+        <p class="nota" style="margin-top:20px">Cada número va una sola vez por fila, columna y cuadrado. Si algo choca, se marca. Tu avance queda guardado en este navegador.</p>
+        <p class="ital" style="margin:24px 0 0;font-size:19px;color:var(--bordo)">Igual, en papel es mejor.</p>
+        <a class="btn borde" href="#libro" style="margin-top:14px">Ver el libro</a>
+      </div>
+      <div class="tablero-wrap">
+        <div class="tablero-head"><span class="n" id="t-num">N.º 01</span><span class="coronas" id="t-cor"></span></div>
+        <div class="tablero" id="tablero" role="grid" aria-label="Sudoku"></div>
+        <div class="teclado" id="teclado" aria-label="Números"></div>
+        <p class="estado" id="estado" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉCNICAS -->
+<section class="ventana" data-v="tecnicas" aria-label="Técnicas">
+  <div class="wrap">
+    <div class="cabecera"><p class="mano">(para destrabarte)</p><h1 class="titulo">Técnicas</h1><p class="ital">Tres maneras de seguir cuando te trabás. Van de la más simple a la más avanzada.</p></div>
+    <ol class="indice">
+      <li><button type="button" data-ir="t1"><span class="n">1.</span><span><b>Único candidato</b><br><small>Para arrancar · Está en el libro</small></span><span class="fl">↓</span></button></li>
+      <li><button type="button" data-ir="t2"><span class="n">2.</span><span><b>Fila y columna</b><br><small>La que destraba los difíciles · Está en el libro</small></span><span class="fl">↓</span></button></li>
+      <li><button type="button" data-ir="t3"><span class="n">3.</span><span><b>La pareja</b><br><small>Con lápiz, para cuando nada sale</small></span><span class="fl">↓</span></button></li>
+    </ol>
+
+    <article class="tec" id="t1">
+      <div>
+        <span class="num">1.</span>
+        <h2>Único candidato</h2>
+        <span class="tag">Para arrancar</span>
+        <p>Elegí una casilla vacía y juntá todo lo que ve: su fila, su columna y su cuadrado.</p>
+        <p>Si entre los tres ya aparecen ocho números distintos, el que falta es el único que puede ir ahí.</p>
+      </div>
+      <div class="ej"><img src="img/tec1.jpg" alt="Ejemplo: la casilla marcada ve el 1, 2, 3, 5, 6, 7, 8 y 9, solo le queda el 4"></div>
+    </article>
+
+    <article class="tec" id="t2">
+      <div>
+        <span class="num">2.</span>
+        <h2>Fila y columna</h2>
+        <span class="tag">Para los difíciles</span>
+        <p>Elegí un número que falte en una fila y revisá cada casilla vacía de esa fila.</p>
+        <p>Si su columna o su cuadrado ya tienen ese número, la casilla queda descartada. Si sobrevive una sola, el número va ahí.</p>
+      </div>
+      <div class="ej"><img src="img/tec2.jpg" alt="Ejemplo: en la fila marcada, el 1 queda descartado en todas las casillas menos una"></div>
+    </article>
+
+    <article class="tec" id="t3" style="padding-bottom:110px">
+      <div>
+        <span class="num">3.</span>
+        <h2>La pareja</h2>
+        <span class="tag">Con lápiz</span>
+        <p>Anotá con lápiz los números posibles de cada casilla de una fila.</p>
+        <p>Si dos casillas solo pueden llevar los mismos dos números, esos números ya tienen dueño: uno va en cada una. Borralos del resto de la fila. Sirve igual en columnas y cuadrados.</p>
+      </div>
+      <div class="ej">
+        <p class="mano" style="margin-top:0">la fila con los candidatos anotados</p>
+        <div class="fila-ej" id="fila-a"></div>
+        <p class="mano">el 1 y el 7 solo entran en las dos verdes…</p>
+        <div class="fila-ej" id="fila-b"></div>
+        <p class="mano" style="color:var(--bordo)">¡la primera casilla es un 6!</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LA IDEA -->
+<section class="ventana" data-v="la-idea" aria-label="La idea">
+  <div class="wrap">
+    <div class="cabecera"><p class="mano">(la idea)</p><h1 class="titulo">Una pizca de color</h1></div>
+    <div class="texto-largo" style="grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto">
+      <div>
+        <p>Pizca nace con una idea simple: un rato lejos de la pantalla, con algo lindo en las manos.</p>
+        <p>Por eso lo primero es un libro de sudokus en papel. Para llevar en la cartera, sacarlo en el tren o en un café, y jugar con lápiz, sin notificaciones y sin apuro.</p>
+        <p>Pizca es de Sofía Rey. Cada detalle está pensado con cuidado: la tapa, el papel, el tamaño y hasta las pausas que te enseñan a destrabarte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AYUDA -->
+<section class="ventana" data-v="ayuda" aria-label="Envíos y pagos">
+  <div class="wrap">
+    <div class="cabecera"><p class="mano">(ayuda)</p><h1 class="titulo">Envíos y pagos</h1></div>
+    <div class="faq">
+      <h2>(cómo comprar)</h2>
+      <details open><summary>¿Cómo hago un pedido?</summary><p>Agregás el libro al carrito, completás tus datos y tocás “Confirmar reserva”. Te escribimos por mail con el alias para transferir.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Solo por transferencia. El alias te lo mandamos por mail cuando recibimos tu pedido.</p></details>
+      <details><summary>¿Qué es la preventa?</summary><p>Estamos imprimiendo la primera tirada. Si reservás ahora, te guardamos el tuyo y te avisamos por mail apenas sale para despacharlo o coordinar el retiro.</p></details>
+      <h2>(envíos)</h2>
+      <details><summary>¿Hacen envíos?</summary><p>Sí, por Correo Argentino a todo el país. El costo lo paga quien compra y te lo pasamos al coordinar.</p></details>
+      <details><summary>¿Se puede retirar?</summary><p>Sí, en Pilar. Coordinamos día y lugar por mail.</p></details>
+      <h2>(el libro)</h2>
+      <details><summary>¿Necesito saber técnicas?</summary><p>No. Todos se resuelven sin adivinar, y antes de los niveles medio y difícil hay una pausa que explica una técnica.</p></details>
+      <details><summary>¿Qué tamaño tiene?</summary><p>B6: 12,7 × 18 cm, de bolsillo. 80 páginas.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="wm"><span class="logo">pizca<img src="img/corona-rosa.png" alt=""></span></span><p>Sudokus en papel para soltar el teléfono un rato.</p></div>
+    <div><h4>Tienda</h4><a href="#libro">Sudokus Edición Roja</a><a href="#jugar">Jugar</a><a href="#tecnicas">Técnicas</a></div>
+    <div><h4>Ayuda</h4><a href="#ayuda">Envíos y pagos</a><a href="#checkout">Carrito</a><a href="#la-idea">La idea</a></div>
+    <div id="footer-contacto"><h4>Contacto</h4></div>
+    <p class="legal">© 2026 Pizca</p>
+  </div>
+</footer>
+
+<script>
+/* ===== Datos para completar ===== */
+const CONFIG = {
+  email: 'tienda.pizca@gmail.com',          // el mail de Pizca, donde llegan los pedidos
+  web3formsKey: 'eb1f417a-6cd2-48d2-a6f8-8e1c8e1ac87d',   // la "Access Key" de web3forms.com (gratis). Con esto el pedido llega solo al mail.
+  instagram: 'pizca_arg',      // usuario sin @
+  preventaAgotada: false,
+  envios: { sucursal: { amba: 6500, resto: 9000 }, domicilio: { amba: 10000, resto: 13000 } },  // precios de envío      // cuando llegues a las 45 reservas, cambiá false por true: se cierran las reservas
+};
+const PRODUCTOS = [
+  { id:'sudoku-roja', nombre:'Sudokus Edición Roja', meta:'Preventa · 70 sudokus · B6 · 80 páginas', precio:16500 /* null = "a confirmar" */, img:'img/tapa.jpg' },
+];
+
+/* ===== Utilidades ===== */
+const $ = s => document.querySelector(s);
+const plata = n => n == null ? null : '$' + n.toLocaleString('es-AR');
+const precioTxt = p => p.precio == null ? 'Precio a confirmar' : plata(p.precio);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ===== Ventanas ===== */
+const VENTANAS = ['inicio','libro','checkout','pedido-listo','jugar','tecnicas','la-idea','ayuda'];
+let ultimoPedido = '';
+function mostrar(){
+  let v = (location.hash || '#inicio').slice(1);
+  if (!VENTANAS.includes(v)) v = 'inicio';
+  if (v === 'pedido-listo' && !ultimoPedido) v = 'inicio';
+  document.querySelectorAll('.ventana').forEach(s => s.classList.toggle('activa', s.dataset.v === v));
+  document.querySelectorAll('header nav a, .nav-der a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  if (v === 'checkout') pintarCheckout();
+  cerrarCarrito();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', mostrar);
+
+const velo = $('#velo');
+
+/* precio */
+const SUDOKU = PRODUCTOS[0];
+document.querySelectorAll('[data-precio]').forEach(el => el.textContent = precioTxt(SUDOKU));
+
+/* coronas de nivel */
+function coronas(el, n){ el.innerHTML = [0,1,2].map(i => '<svg viewBox="0 0 24 19" aria-hidden="true" fill="currentColor"><use href="#' + (i < n ? 'cr' : 'cr-o') + '"/></svg>').join(''); el.setAttribute('aria-label', ['Fácil','Medio','Difícil'][n-1]); }
+document.querySelectorAll('.coronas[data-nivel]').forEach(el => coronas(el, +el.dataset.nivel));
+
+/* galería */
+const FOTOS = [['3d','El libro, en 3D'],['img/interior-sudoku.jpg','Un sudoku por página, con su nivel en coronas'],['img/interior-pausa.jpg','Pausa · Técnica, antes de los niveles medio y difícil'],['img/interior-soluciones.jpg','Soluciones al final'],['img/contratapa.jpg','Contratapa']];
+const mini = $('#miniaturas');
+FOTOS.forEach(([src, txt], i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-pressed', i === 0); b.setAttribute('aria-label', txt);
+  b.innerHTML = '<img src="' + (src === '3d' ? 'img/tapa.jpg' : src) + '" alt="">';
+  b.addEventListener('click', () => { const es3d = src === '3d'; document.querySelector('.galeria [data-escena]').hidden = !es3d; $('#gal-principal').hidden = es3d; if (!es3d) { $('#gal-img').src = src; $('#gal-img').alt = txt; } $('#gal-pie').textContent = txt; mini.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  mini.appendChild(b);
+});
+
+/* ===== Carrito ===== */
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem('pizca-carrito') || '{}') || {}; } catch (e) {}
+const guardar = () => { try { localStorage.setItem('pizca-carrito', JSON.stringify(carrito)); } catch (e) {} };
+const lineas = () => Object.entries(carrito).filter(([id, q]) => q > 0).map(([id, q]) => ({ p: PRODUCTOS.find(x => x.id === id), q })).filter(l => l.p);
+const unidades = () => lineas().reduce((a, l) => a + l.q, 0);
+const subtotal = () => lineas().some(l => l.p.precio == null) ? null : lineas().reduce((a, l) => a + l.p.precio * l.q, 0);
+function itemHTML(l){
+  return '<div class="item"><img src="' + l.p.img + '" alt=""><div><h3>' + esc(l.p.nombre) + '</h3><p class="meta">' + precioTxt(l.p) + '</p>' +
+    '<div class="cantidad"><button type="button" data-menos="' + l.p.id + '" aria-label="Uno menos">−</button><output>' + l.q + '</output><button type="button" data-mas="' + l.p.id + '" aria-label="Uno más">+</button></div>' +
+    '</div><button type="button" class="quitar" data-quitar="' + l.p.id + '">Quitar</button></div>';
+}
+function pintarCarrito(){
+  const ls = lineas(), u = unidades();
+  $('#badge').hidden = !u; $('#badge').textContent = u;
+  $('#carrito-items').innerHTML = ls.length ? ls.map(itemHTML).join('') : '<div class="vacio">Tu carrito está vacío.</div>';
+  $('#carrito-pie').hidden = !ls.length;
+  const s = subtotal(); $('#carrito-subtotal').textContent = s == null ? 'A confirmar' : plata(s);
+  guardar();
+}
+function cambiar(id, d){ carrito[id] = Math.max(0, Math.min(20, (carrito[id] || 0) + d)); if (!carrito[id]) delete carrito[id]; pintarCarrito(); if (location.hash === '#checkout') pintarCheckout(); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-menos],[data-mas],[data-quitar]'); if (!t) return;
+  if (t.dataset.menos) cambiar(t.dataset.menos, -1);
+  if (t.dataset.mas) cambiar(t.dataset.mas, 1);
+  if (t.dataset.quitar) { delete carrito[t.dataset.quitar]; pintarCarrito(); if (location.hash === '#checkout') pintarCheckout(); }
+});
+const carritoEl = $('#carrito');
+function abrirCarrito(){ pintarCarrito(); carritoEl.classList.add('abierto'); velo.classList.add('abierto'); $('#cerrar-carrito').focus(); }
+function cerrarCarrito(){ carritoEl.classList.remove('abierto'); velo.classList.remove('abierto'); }
+$('#abrir-carrito').addEventListener('click', abrirCarrito);
+$('#cerrar-carrito').addEventListener('click', cerrarCarrito);
+$('#seguir').addEventListener('click', cerrarCarrito);
+velo.addEventListener('click', cerrarCarrito);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCarrito(); });
+
+let cant = 1;
+const pintarCant = () => $('#cant').textContent = cant;
+$('#menos').addEventListener('click', () => { cant = Math.max(1, cant - 1); pintarCant(); });
+$('#mas').addEventListener('click', () => { cant = Math.min(5, cant + 1); pintarCant(); });
+$('#agregar').addEventListener('click', () => {
+  cambiar('sudoku-roja', cant);
+  $('#agregado').textContent = (cant === 1 ? 'Agregaste 1 libro' : 'Agregaste ' + cant + ' libros') + ' al carrito.';
+  cant = 1; pintarCant(); abrirCarrito();
+});
+
+/* ===== Preventa agotada ===== */
+if (CONFIG.preventaAgotada) {
+  const b = $('#agregar'); b.disabled = true; b.textContent = 'Preventa agotada'; b.style.opacity = '.5'; b.style.cursor = 'default';
+  document.querySelectorAll('.precio .preventa').forEach(el => el.textContent = 'Agotada');
+  document.querySelectorAll('.aviso-preventa').forEach(el => el.textContent = 'Se completaron todas las reservas de la preventa. Seguinos en @' + CONFIG.instagram + ' para enterarte cuando vuelva a haber.');
+  const c = $('#confirmar'); if (c) { c.disabled = true; c.textContent = 'Preventa agotada'; }
+}
+
+/* ===== Checkout ===== */
+const PROVINCIAS = ['Buenos Aires','CABA','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
+$('#f-prov').insertAdjacentHTML('beforeend', PROVINCIAS.map(p => '<option>' + p + '</option>').join(''));
+const form = $('#form');
+function pintarCheckout(){
+  const ls = lineas();
+  $('#checkout-vacio').hidden = !!ls.length; form.hidden = !ls.length;
+  $('#resumen-items').innerHTML = ls.map(itemHTML).join('');
+  const s = subtotal(); $('#r-sub').textContent = s == null ? 'A confirmar' : plata(s);
+  pintarTotal();
+}
+const entrega = () => form.entrega.value;            // '' si no eligió
+const envio = () => entrega().startsWith('Envío');
+const tipoEnvio = () => entrega() === 'Envío a domicilio' ? 'domicilio' : 'sucursal';
+function zonaCP(txt){                               // AMBA = CP 1000 a 1999 (CABA y Gran Buenos Aires)
+  const m = String(txt || '').match(/\d{4}/); if (!m) return null;
+  const cp = parseInt(m[0], 10); if (cp < 1000) return null;
+  return cp <= 1999 ? 'amba' : 'resto';
+}
+const zona = () => zonaCP(form.cp.value);
+function pintarOpciones(){
+  const z = zona();
+  document.querySelectorAll('.precio-op[data-op]').forEach(el => el.textContent = z ? plata(CONFIG.envios[el.dataset.op][z]) : '');
+}
+function resultadoCP(txt){
+  const z = zonaCP(txt);
+  if (!z) return '<span style="color:#B3261E">Escribí un código postal de 4 números.</span>';
+  const e = CONFIG.envios, zn = z === 'amba' ? 'AMBA' : 'resto del país';
+  return '<div class="l"><span>Envío a sucursal de Correo Argentino</span><b>' + plata(e.sucursal[z]) + '</b></div>'
+       + '<div class="l"><span>Envío a domicilio</span><b>' + plata(e.domicilio[z]) + '</b></div>'
+       + '<div class="l"><span>Retiro en Pilar</span><b>Gratis</b></div>'
+       + '<span style="font-size:12px;opacity:.7">CP ' + txt.match(/\d{4}/)[0] + ' · ' + zn + '. Si pedís más de un libro, pagás un solo envío.</span>';
+}
+$('#calc-ficha').addEventListener('click', () => { const v = $('#cp-ficha').value; $('#res-ficha').innerHTML = resultadoCP(v); if (zonaCP(v)) { form.cp.value = v.trim(); syncEnvio(); } });
+$('#cp-ficha').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#calc-ficha').click(); } });
+$('#calc-checkout').addEventListener('click', () => { $('#err-cp').textContent = zona() ? '' : 'Escribí un código postal de 4 números.'; syncEnvio(); });
+form.cp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#calc-checkout').click(); } });
+function costoEnvio(){                                // número, 0 o null si falta info
+  if (!entrega()) return null;
+  if (!envio()) return 0;
+  const z = zona(); return z ? CONFIG.envios[tipoEnvio()][z] : null;
+}
+function pintarTotal(){
+  const s = subtotal(), c = costoEnvio(), z = zona();
+  pintarOpciones();
+  $('#r-envio').textContent = !entrega() ? 'Elegí la entrega' : c === 0 ? 'Gratis' : c == null ? 'Poné tu código postal' : plata(c) + (z === 'amba' ? ' (AMBA)' : ' (resto del país)');
+  $('#r-total').textContent = s == null ? 'A confirmar' : plata(s + (c || 0));
+}
+function syncEnvio(){
+  if (entrega()) $('#err-entrega').textContent = '';
+  $('#campos-envio').hidden = !envio();
+  $('#campo-dir').hidden = entrega() !== 'Envío a domicilio';
+  $('#campo-suc').hidden = entrega() !== 'Envío a sucursal';
+  pintarTotal();
+}
+form.addEventListener('change', e => { if (['entrega','cp'].includes(e.target.name)) syncEnvio(); });
+form.addEventListener('input', e => { if (e.target.name === 'cp') { if (zona()) $('#err-cp').textContent = ''; pintarTotal(); } });
+syncEnvio();
+function validar(){
+  let ok = true;
+  const req = ['nombre','tel','mail'].concat(envio() ? ['loc','prov'].concat(entrega() === 'Envío a domicilio' ? ['dir'] : []) : []);
+  form.querySelectorAll('.campo .err').forEach(x => x.textContent = '');
+  $('#err-entrega').textContent = '';
+  if (!entrega()) { $('#err-entrega').textContent = 'Elegí cómo querés recibirlo: envío a sucursal, a domicilio o retiro en Pilar.'; ok = false; }
+  if (envio() && !zona()) { $('#err-cp').textContent = 'Poné tu código postal para calcular el envío.'; if (ok) form.cp.focus(); ok = false; }
+  for (const n of req) {
+    const el = form.elements[n], v = el.value.trim(); let m = '';
+    if (!v) m = 'Completá este dato.';
+    else if (n === 'mail' && !/^\S+@\S+\.\S+$/.test(v)) m = 'Revisá el email.';
+    else if (n === 'tel' && v.replace(/\D/g,'').length < 8) m = 'Revisá el número.';
+    if (m) { el.parentElement.querySelector('.err').textContent = m; if (ok) el.focus(); ok = false; }
+  }
+  return ok;
+}
+function textoPedido(){
+  const f = form.elements, s = subtotal(), c = costoEnvio() || 0, z = zona();
+  const cantLibros = lineas().reduce((a, l) => a + l.q, 0);
+  return ['Reserva en Pizca (preventa)', '']
+    .concat(lineas().map(l => '• ' + l.q + ' × ' + l.p.nombre + (l.p.precio != null ? ' (' + plata(l.p.precio * l.q) + ')' : '')))
+    .concat(['', 'Libros: ' + cantLibros + ' · ' + (s == null ? 'a confirmar' : plata(s)),
+             'Envío: ' + (envio() ? plata(c) + ' · ' + f.entrega.value + ' · ' + (z === 'amba' ? 'AMBA' : 'Resto del país') : 'Retiro en Pilar (gratis)'),
+             'TOTAL A TRANSFERIR: ' + (s == null ? 'a confirmar' : plata(s + c)),
+             '', 'Nombre: ' + f.nombre.value.trim(), 'Celular: ' + f.tel.value.trim(), 'Email: ' + f.mail.value.trim(), 'Entrega: ' + f.entrega.value])
+    .concat(envio() ? [(entrega() === 'Envío a domicilio' ? 'Dirección: ' + f.dir.value.trim() + ', ' : (f.suc.value.trim() ? 'Sucursal preferida: ' + f.suc.value.trim() + ' · ' : '')) + f.loc.value.trim() + ' (CP ' + f.cp.value.trim() + '), ' + f.prov.value] : [])
+    .concat(['Pago: ' + f.pago.value]).concat(f.nota.value.trim() ? ['Nota: ' + f.nota.value.trim()] : []).join('\n');
+}
+function terminar(txt, enviado){
+  ultimoPedido = txt;
+  $('#pedido-txt').textContent = txt;
+  const acc = $('#listo-acciones'); acc.innerHTML = '';
+  if (enviado) {
+    $('#listo-mano').textContent = '(¡gracias!)'; $('#listo-tit').textContent = 'Tu reserva está hecha';
+    $('#listo-txt').textContent = 'Te escribimos por mail con el alias para transferir. Cuando sale el libro, te avisamos.';
+  } else {
+    $('#listo-mano').textContent = '(último paso)'; $('#listo-tit').textContent = 'Mandanos tu pedido';
+    $('#listo-txt').textContent = CONFIG.email ? 'Se abrió tu mail con el pedido escrito. Si no se abrió, copialo y mandalo a ' + CONFIG.email + '.' : 'Copiá el pedido y mandalo por mensaje directo.';
+    if (CONFIG.email) acc.insertAdjacentHTML('beforeend', '<a class="btn" href="mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Pedido Pizca') + '&body=' + encodeURIComponent(txt) + '">Abrir mail</a>');
+    acc.insertAdjacentHTML('beforeend', '<button class="btn borde" type="button" id="copiar">Copiar pedido</button>');
+    if (CONFIG.instagram) acc.insertAdjacentHTML('beforeend', '<a class="btn borde" target="_blank" rel="noopener" href="https://ig.me/m/' + CONFIG.instagram + '">Mandar por Instagram</a>');
+    $('#copiar').addEventListener('click', ev => {
+      const b = ev.currentTarget;
+      navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copiado'; }).catch(() => { const r = document.createRange(); r.selectNodeContents($('#pedido-txt')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Seleccionado: copialo'; });
+    });
+  }
+  carrito = {}; pintarCarrito(); form.reset(); syncEnvio();
+  location.hash = '#pedido-listo';
+}
+form.addEventListener('submit', async e => {
+  if (CONFIG.preventaAgotada) { e.preventDefault(); return; }
+  e.preventDefault();
+  if (!lineas().length || !validar()) return;
+  const txt = textoPedido(), boton = $('#confirmar');
+  if (CONFIG.web3formsKey) {
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+        body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject:'Nueva reserva (preventa) · Pizca', from_name:'Pizca web', replyto: form.elements.mail.value.trim(), message: txt }) });
+      const j = await r.json();
+      boton.disabled = false; boton.textContent = 'Confirmar reserva';
+      if (j.success) return terminar(txt, true);
+    } catch (err) { boton.disabled = false; boton.textContent = 'Confirmar reserva'; }
+  }
+  if (CONFIG.email) location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Pedido Pizca') + '&body=' + encodeURIComponent(txt);
+  terminar(txt, false);
+});
+if (!CONFIG.web3formsKey) $('#nota-envio').textContent = 'Al confirmar te damos el pedido escrito para mandarlo. Te respondemos con el alias para transferir.';
+
+/* footer contacto */
+const fc = $('#footer-contacto');
+if (CONFIG.email) fc.insertAdjacentHTML('beforeend', '<a href="mailto:' + CONFIG.email + '">' + esc(CONFIG.email) + '</a>');
+if (CONFIG.instagram) fc.insertAdjacentHTML('beforeend', '<a target="_blank" rel="noopener" href="https://instagram.com/' + CONFIG.instagram + '">Instagram</a>');
+if (!CONFIG.email && !CONFIG.instagram) fc.insertAdjacentHTML('beforeend', '<p style="margin-top:0">Muy pronto</p>');
+
+/* ===== Técnicas: ejemplo de La pareja ===== */
+const FILA = [0,0,2,4,3,0,0,5,0], CANDS = {0:[1,6],1:[1,6,8],5:[1,7],6:[1,6,9],8:[1,7]};
+function fila(el, paso){
+  el.innerHTML = FILA.map((v, k) => {
+    const cls = paso === 2 && (k === 5 || k === 8) ? 'par' : (paso === 3 && k === 0 ? 'ok' : (paso === 3 && (k === 5 || k === 8) ? 'par' : ''));
+    if (v) return '<div class="' + cls + '">' + v + '</div>';
+    if (paso === 3 && k === 0) return '<div class="ok"><span class="seis">6</span></div>';
+    const c = CANDS[k];
+    const celdas = [1,2,3,4,5,6,7,8,9].map(d => c.includes(d) ? (paso === 3 && d === 1 && k !== 5 && k !== 8 ? '<span><s>' + d + '</s></span>' : '<span>' + d + '</span>') : '<span></span>').join('');
+    return '<div class="' + cls + '"><span class="c">' + celdas + '</span></div>';
+  }).join('');
+}
+fila($('#fila-a'), 2); fila($('#fila-b'), 3);
+
+/* ===== Jugar ===== */
+const PUZ = [
+  {n:1, nivel:1, nombre:'Fácil', g:[9,1,7,3,0,0,0,2,0,3,0,2,0,8,0,5,9,1,5,8,0,0,0,0,0,7,4,2,0,9,6,5,8,0,4,3,0,0,0,0,0,1,0,5,0,0,5,0,0,0,0,0,8,0,0,0,5,1,9,4,8,0,0,0,0,0,5,0,0,0,0,0,1,0,4,0,0,7,2,6,5], s:[9,1,7,3,4,5,6,2,8,3,4,2,7,8,6,5,9,1,5,8,6,2,1,9,3,7,4,2,7,9,6,5,8,1,4,3,8,6,3,4,7,1,9,5,2,4,5,1,9,2,3,7,8,6,6,2,5,1,9,4,8,3,7,7,3,8,5,6,2,4,1,9,1,9,4,8,3,7,2,6,5]},
+  {n:17, nivel:2, nombre:'Medio', g:[0,1,0,0,0,0,0,8,6,2,0,0,0,0,0,0,9,0,0,0,7,0,9,5,0,1,0,0,6,0,2,0,0,0,7,9,0,2,9,0,8,1,0,6,0,0,3,0,9,0,7,0,2,0,0,0,4,0,5,0,0,3,0,0,0,2,0,7,4,0,0,0,6,0,0,0,2,0,1,4,0], s:[9,1,5,4,3,2,7,8,6,2,4,6,7,1,8,3,9,5,3,8,7,6,9,5,2,1,4,5,6,1,2,4,3,8,7,9,7,2,9,5,8,1,4,6,3,4,3,8,9,6,7,5,2,1,8,7,4,1,5,6,9,3,2,1,9,2,3,7,4,6,5,8,6,5,3,8,2,9,1,4,7]},
+  {n:53, nivel:3, nombre:'Difícil', g:[0,6,0,0,0,0,8,0,0,2,0,8,0,0,4,0,3,6,0,0,5,8,7,0,0,0,0,6,5,0,3,0,0,0,0,0,4,0,0,5,6,0,0,0,0,0,0,0,0,1,7,0,0,0,0,7,0,6,0,5,0,0,0,3,8,0,0,2,0,9,0,4,0,4,0,0,0,3,0,0,2], s:[7,6,4,2,3,9,8,1,5,2,9,8,1,5,4,7,3,6,1,3,5,8,7,6,4,2,9,6,5,7,3,9,2,1,4,8,4,1,3,5,6,8,2,9,7,8,2,9,4,1,7,5,6,3,9,7,2,6,4,5,3,8,1,3,8,6,7,2,1,9,5,4,5,4,1,9,8,3,6,7,2]}
+];
+let actual = 0, vals = [], sel = -1;
+const tablero = $('#tablero'), estado = $('#estado'), selector = $('#selector'), celdas = [];
+for (let i = 0; i < 81; i++) { const b = document.createElement('button'); b.className = 'celda'; b.setAttribute('role','gridcell'); b.addEventListener('click', () => { sel = i; pintar(); }); tablero.appendChild(b); celdas.push(b); }
+PUZ.forEach((p, k) => { const b = document.createElement('button'); b.innerHTML = '<span><b>N.º ' + String(p.n).padStart(2,'0') + '</b><small>' + p.nombre + '</small></span><span class="coronas"></span>'; coronas(b.querySelector('.coronas'), p.nivel); b.addEventListener('click', () => cargar(k)); selector.appendChild(b); });
+const clave = k => 'pizca-sudoku-' + PUZ[k].n;
+function cargar(k){
+  actual = k; sel = -1; const p = PUZ[k]; vals = p.g.slice();
+  try { const s = JSON.parse(localStorage.getItem(clave(k)) || 'null'); if (Array.isArray(s) && s.length === 81) vals = s.map((v,i) => p.g[i] || v); } catch (e) {}
+  $('#t-num').textContent = 'N.º ' + String(p.n).padStart(2,'0'); coronas($('#t-cor'), p.nivel);
+  selector.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+  celdas.forEach((b, i) => b.classList.toggle('dada', !!p.g[i])); pintar();
+}
+const vecinoDe = i => { const r = Math.floor(i/9), c = i%9, br = r - r%3, bc = c - c%3; return j => { const R = Math.floor(j/9), C = j%9; return R === r || C === c || (R - R%3 === br && C - C%3 === bc); }; };
+function choca(i){ if (!vals[i]) return false; const v = vecinoDe(i); for (let j = 0; j < 81; j++) if (j !== i && v(j) && vals[j] === vals[i]) return true; return false; }
+function pintar(){
+  const p = PUZ[actual], v = sel >= 0 ? vecinoDe(sel) : null;
+  celdas.forEach((b, i) => {
+    b.textContent = vals[i] || '';
+    b.classList.toggle('sel', i === sel); b.classList.toggle('vecina', !!v && i !== sel && v(i));
+    b.classList.toggle('igual', sel >= 0 && i !== sel && !!vals[sel] && vals[i] === vals[sel]);
+    b.classList.toggle('choca', !p.g[i] && choca(i));
+    b.setAttribute('aria-label', 'Fila ' + (Math.floor(i/9)+1) + ', columna ' + (i%9+1) + (vals[i] ? ', ' + vals[i] : ', vacía'));
+  });
+  const vac = p.g.filter(x => !x).length, puestas = vals.filter(Boolean).length - (81 - vac);
+  estado.textContent = vals.every((x, i) => x === p.s[i]) ? '¡Lo terminaste! En el libro hay 67 más.' : puestas + ' de ' + vac + ' casillas';
+  try { localStorage.setItem(clave(actual), JSON.stringify(vals)); } catch (e) {}
+}
+function poner(n){ if (sel < 0 || PUZ[actual].g[sel]) return; vals[sel] = n; pintar(); }
+const teclado = $('#teclado');
+[1,2,3,4,5,6,7,8,9].forEach(n => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-label','Poner ' + n); b.addEventListener('click', () => poner(n)); teclado.appendChild(b); });
+const borrar = document.createElement('button'); borrar.className = 'borrar'; borrar.textContent = 'Borrar'; borrar.addEventListener('click', () => poner(0)); teclado.appendChild(borrar);
+tablero.addEventListener('keydown', e => {
+  if (sel < 0) return;
+  if (/^[1-9]$/.test(e.key)) { poner(+e.key); e.preventDefault(); }
+  else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') { poner(0); e.preventDefault(); }
+  else if (e.key.startsWith('Arrow')) { const n = sel + {ArrowUp:-9, ArrowDown:9, ArrowLeft:-1, ArrowRight:1}[e.key]; if (n >= 0 && n < 81) { sel = n; pintar(); celdas[sel].focus(); e.preventDefault(); } }
+});
+
+cargar(0);
+pintarCarrito();
+mostrar();
+
+/* ===== Animaciones ===== */
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* aparecer al bajar + abrir el libro */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if (e.target.matches('[data-spread]')) setTimeout(() => e.target.classList.remove('cerrado'), 150);
+  if (e.target.matches('[data-mini]')) setTimeout(() => e.target.classList.add('en'), 400);
+  obs.unobserve(e.target);
+}), { threshold: .18 });
+function observar(){ document.querySelectorAll('.ventana.activa .rv:not(.in), .ventana.activa [data-spread].cerrado, .ventana.activa [data-mini]:not(.en)').forEach(el => obs.observe(el)); }
+window.addEventListener('hashchange', () => setTimeout(observar, 50));
+/* libro 3D: sigue el mouse, gira con el scroll y se arrastra */
+document.querySelectorAll('[data-escena]').forEach(esc => {
+  const lib = esc.querySelector('[data-libro]'); let base = -28, drag = null, extra = 0;
+  const pon = (ry, rx) => { lib.style.setProperty('--ry', ry + 'deg'); lib.style.setProperty('--rx', rx + 'deg'); };
+  if (quieto) return;
+  esc.addEventListener('pointermove', e => {
+    const r = esc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    if (drag) { extra = drag.e + (e.clientX - drag.x) * .6; pon(base + extra, 8); return; }
+    if (e.pointerType === 'mouse') pon(base + extra + x * 30, 8 - y * 14);
+  });
+  esc.addEventListener('pointerleave', () => { if (!drag) pon(base + extra, 8); });
+  if (esc.hasAttribute('data-arrastre')) {
+    lib.style.transition = 'transform .15s linear';
+    esc.addEventListener('pointerdown', e => { drag = { x: e.clientX, e: extra }; esc.setPointerCapture(e.pointerId); const p = $('#pista-giro'); if (p) p.style.opacity = 0; });
+    esc.addEventListener('pointerup', () => { drag = null; });
+    esc.addEventListener('pointercancel', () => { drag = null; });
+  } else {
+    window.addEventListener('scroll', () => { const r = esc.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; extra = Math.max(-40, Math.min(40, (innerHeight / 2 - (r.top + r.height / 2)) * -.08)); pon(base + extra, 8); }, { passive: true });
+  }
+});
+
+/* técnicas: índice */
+function irTec(id){ const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'start' }); }
+document.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => irTec(b.dataset.ir)));
+document.querySelectorAll('[data-tec]').forEach(a => a.addEventListener('click', () => setTimeout(() => irTec(a.dataset.tec), 80)));
+
+observar();
+</script>
+</body>
+</html>
