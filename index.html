@@ -423,6 +423,8 @@ header .wrap{grid-template-columns:1fr auto 1fr}
 @media (max-width:860px){.tec{grid-template-columns:minmax(0,1fr)}}
 .precio .preventa{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 12px;border:1.5px solid currentColor;border-radius:999px;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .aviso-preventa{margin:-6px 0 0;font-size:14px;line-height:1.55;opacity:.85;max-width:44ch}
+.opcion .reco{font-style:normal;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--bordo);color:#fff;vertical-align:middle;font-weight:500}
+#err-entrega{color:#B3261E;font-size:13px}
 </style>
 </head>
 <body>
@@ -581,7 +583,7 @@ header .wrap{grid-template-columns:1fr auto 1fr}
         <p class="agregado" id="agregado" role="status"></p>
         <div>
           <details open><summary>Detalles</summary><ul><li>Tamaño B6 · 12,7 × 18 cm · 80 páginas</li><li>70 sudokus: 16 fáciles, 36 medios, 18 difíciles</li><li>Pausas con técnicas antes de los niveles medio y difícil</li><li>Soluciones al final</li></ul></details>
-          <details><summary>Envíos</summary><p>Por Correo Argentino a todo el país. El envío lo paga quien compra y lo calculamos al coordinar. También se puede retirar en Pilar.</p></details>
+          <details><summary>Envíos</summary><p>Por Correo Argentino a todo el país. A sucursal: AMBA $6.500, resto del país $9.000. A domicilio: AMBA $10.000, resto del país $13.000. Retiro en Pilar, gratis. Si pedís más de un libro, van en el mismo paquete y pagás un solo envío.</p></details>
           <details><summary>Pagos</summary><p>Solo por transferencia. Cuando nos llega tu pedido te mandamos el alias por mail.</p></details>
         </div>
       </div>
@@ -607,11 +609,14 @@ header .wrap{grid-template-columns:1fr auto 1fr}
         <div class="paso">
           <h2><span>(2)</span>Entrega</h2>
           <div class="opciones">
-            <label class="opcion"><input type="radio" name="entrega" value="Envío por Correo Argentino" checked><div><b>Envío a domicilio</b><span>Correo Argentino, a todo el país. El costo lo calculamos al coordinar.</span></div></label>
-            <label class="opcion"><input type="radio" name="entrega" value="Retiro en Pilar"><div><b>Retiro en Pilar</b><span>Coordinamos día y lugar por mail.</span></div></label>
+            <label class="opcion"><input type="radio" name="entrega" value="Envío a sucursal" required><div><b>Envío a sucursal de Correo Argentino <em class="reco">Recomendado</em></b><span>Lo retirás en la sucursal que elijas. AMBA $6.500 · Resto del país $9.000</span></div></label>
+            <label class="opcion"><input type="radio" name="entrega" value="Envío a domicilio"><div><b>Envío a domicilio</b><span>Correo Argentino a tu casa. AMBA $10.000 · Resto del país $13.000</span></div></label>
+            <label class="opcion"><input type="radio" name="entrega" value="Retiro en Pilar"><div><b>Retiro en Pilar</b><span>Gratis. Coordinamos día y lugar por mail.</span></div></label>
           </div>
+          <p class="err" id="err-entrega" style="margin:8px 0 0"></p>
           <div class="campos" id="campos-envio" style="margin-top:16px">
-            <div class="campo full"><label for="f-dir">Calle, número, piso y depto.</label><input id="f-dir" name="dir" autocomplete="street-address"><span class="err"></span></div>
+            <div class="campo full" id="campo-dir"><label for="f-dir">Calle, número, piso y depto.</label><input id="f-dir" name="dir" autocomplete="street-address"><span class="err"></span></div>
+            <div class="campo full" id="campo-suc"><label for="f-suc">Sucursal que te queda cómoda (opcional)</label><input id="f-suc" name="suc" placeholder="Ej: Sucursal Palermo, Av. Santa Fe 3000"><span class="err"></span></div>
             <div class="campo"><label for="f-loc">Localidad</label><input id="f-loc" name="loc" autocomplete="address-level2"><span class="err"></span></div>
             <div class="campo"><label for="f-cp">Código postal</label><input id="f-cp" name="cp" autocomplete="postal-code" inputmode="numeric"><span class="err"></span></div>
             <div class="campo full"><label for="f-prov">Provincia</label><select id="f-prov" name="prov" autocomplete="address-level1"><option value="">Elegí una</option></select><span class="err"></span></div>
@@ -630,7 +635,7 @@ header .wrap{grid-template-columns:1fr auto 1fr}
         <div id="resumen-items"></div>
         <div class="totales">
           <div class="linea-total"><span>Subtotal</span><b id="r-sub"></b></div>
-          <div class="linea-total"><span>Envío</span><span>A coordinar</span></div>
+          <div class="linea-total"><span>Envío</span><span id="r-envio">Elegí la entrega</span></div>
           <div class="linea-total grande"><span>Total</span><b id="r-total"></b></div>
         </div>
         <button class="btn ancho" type="submit" id="confirmar">Confirmar reserva</button>
@@ -777,6 +782,8 @@ const CONFIG = {
   email: 'tienda.pizca@gmail.com',          // el mail de Pizca, donde llegan los pedidos
   web3formsKey: 'eb1f417a-6cd2-48d2-a6f8-8e1c8e1ac87d',   // la "Access Key" de web3forms.com (gratis). Con esto el pedido llega solo al mail.
   instagram: 'pizca_arg',      // usuario sin @
+  preventaAgotada: false,
+  envios: { sucursal: { amba: 6500, resto: 9000 }, domicilio: { amba: 10000, resto: 13000 } },  // precios de envío      // cuando llegues a las 45 reservas, cambiá false por true: se cierran las reservas
 };
 const PRODUCTOS = [
   { id:'sudoku-roja', nombre:'Sudokus Edición Roja', meta:'Preventa · 70 sudokus · B6 · 80 páginas', precio:16500 /* null = "a confirmar" */, img:'img/tapa.jpg' },
@@ -863,12 +870,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCarrit
 let cant = 1;
 const pintarCant = () => $('#cant').textContent = cant;
 $('#menos').addEventListener('click', () => { cant = Math.max(1, cant - 1); pintarCant(); });
-$('#mas').addEventListener('click', () => { cant = Math.min(20, cant + 1); pintarCant(); });
+$('#mas').addEventListener('click', () => { cant = Math.min(5, cant + 1); pintarCant(); });
 $('#agregar').addEventListener('click', () => {
   cambiar('sudoku-roja', cant);
   $('#agregado').textContent = (cant === 1 ? 'Agregaste 1 libro' : 'Agregaste ' + cant + ' libros') + ' al carrito.';
   cant = 1; pintarCant(); abrirCarrito();
 });
+
+/* ===== Preventa agotada ===== */
+if (CONFIG.preventaAgotada) {
+  const b = $('#agregar'); b.disabled = true; b.textContent = 'Preventa agotada'; b.style.opacity = '.5'; b.style.cursor = 'default';
+  document.querySelectorAll('.precio .preventa').forEach(el => el.textContent = 'Agotada');
+  document.querySelectorAll('.aviso-preventa').forEach(el => el.textContent = 'Se completaron todas las reservas de la preventa. Seguinos en @' + CONFIG.instagram + ' para enterarte cuando vuelva a haber.');
+  const c = $('#confirmar'); if (c) { c.disabled = true; c.textContent = 'Preventa agotada'; }
+}
 
 /* ===== Checkout ===== */
 const PROVINCIAS = ['Buenos Aires','CABA','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
@@ -878,16 +893,44 @@ function pintarCheckout(){
   const ls = lineas();
   $('#checkout-vacio').hidden = !!ls.length; form.hidden = !ls.length;
   $('#resumen-items').innerHTML = ls.map(itemHTML).join('');
-  const s = subtotal(); $('#r-sub').textContent = $('#r-total').textContent = s == null ? 'A confirmar' : plata(s);
+  const s = subtotal(); $('#r-sub').textContent = s == null ? 'A confirmar' : plata(s);
+  pintarTotal();
 }
-const envio = () => form.entrega.value.startsWith('Envío');
-function syncEnvio(){ $('#campos-envio').hidden = !envio(); }
-form.addEventListener('change', e => { if (e.target.name === 'entrega') syncEnvio(); });
+const entrega = () => form.entrega.value;            // '' si no eligió
+const envio = () => entrega().startsWith('Envío');
+const tipoEnvio = () => entrega() === 'Envío a domicilio' ? 'domicilio' : 'sucursal';
+function zona(){
+  const prov = form.prov.value, cp = parseInt((form.cp.value.match(/\d{4}/) || [''])[0], 10);
+  if (prov === 'CABA') return 'amba';
+  if (prov === 'Buenos Aires') { if (!cp) return null; return (cp >= 1000 && cp <= 1999) ? 'amba' : 'resto'; }
+  return prov ? 'resto' : null;
+}
+function costoEnvio(){                                // número, 0 o null si falta info
+  if (!entrega()) return null;
+  if (!envio()) return 0;
+  const z = zona(); return z ? CONFIG.envios[tipoEnvio()][z] : null;
+}
+function pintarTotal(){
+  const s = subtotal(), c = costoEnvio(), z = zona();
+  $('#r-envio').textContent = !entrega() ? 'Elegí la entrega' : c === 0 ? 'Gratis' : c == null ? 'Completá provincia y CP' : plata(c) + (z === 'amba' ? ' (AMBA)' : ' (resto del país)');
+  $('#r-total').textContent = s == null ? 'A confirmar' : plata(s + (c || 0));
+}
+function syncEnvio(){
+  if (entrega()) $('#err-entrega').textContent = '';
+  $('#campos-envio').hidden = !envio();
+  $('#campo-dir').hidden = entrega() !== 'Envío a domicilio';
+  $('#campo-suc').hidden = entrega() !== 'Envío a sucursal';
+  pintarTotal();
+}
+form.addEventListener('change', e => { if (['entrega','prov','cp'].includes(e.target.name)) syncEnvio(); });
+form.addEventListener('input', e => { if (e.target.name === 'cp') pintarTotal(); });
 syncEnvio();
 function validar(){
   let ok = true;
-  const req = ['nombre','tel','mail'].concat(envio() ? ['dir','loc','cp','prov'] : []);
+  const req = ['nombre','tel','mail'].concat(envio() ? ['loc','cp','prov'].concat(entrega() === 'Envío a domicilio' ? ['dir'] : []) : []);
   form.querySelectorAll('.campo .err').forEach(x => x.textContent = '');
+  $('#err-entrega').textContent = '';
+  if (!entrega()) { $('#err-entrega').textContent = 'Elegí cómo querés recibirlo: envío a sucursal, a domicilio o retiro en Pilar.'; ok = false; }
   for (const n of req) {
     const el = form.elements[n], v = el.value.trim(); let m = '';
     if (!v) m = 'Completá este dato.';
@@ -898,11 +941,15 @@ function validar(){
   return ok;
 }
 function textoPedido(){
-  const f = form.elements, s = subtotal();
-  return ['Pedido en Pizca', '']
+  const f = form.elements, s = subtotal(), c = costoEnvio() || 0, z = zona();
+  const cantLibros = lineas().reduce((a, l) => a + l.q, 0);
+  return ['Reserva en Pizca (preventa)', '']
     .concat(lineas().map(l => '• ' + l.q + ' × ' + l.p.nombre + (l.p.precio != null ? ' (' + plata(l.p.precio * l.q) + ')' : '')))
-    .concat(['', 'Subtotal: ' + (s == null ? 'a confirmar' : plata(s)), '', 'Nombre: ' + f.nombre.value.trim(), 'Celular: ' + f.tel.value.trim(), 'Email: ' + f.mail.value.trim(), 'Entrega: ' + f.entrega.value])
-    .concat(envio() ? ['Dirección: ' + f.dir.value.trim() + ', ' + f.loc.value.trim() + ' (CP ' + f.cp.value.trim() + '), ' + f.prov.value] : [])
+    .concat(['', 'Libros: ' + cantLibros + ' · ' + (s == null ? 'a confirmar' : plata(s)),
+             'Envío: ' + (envio() ? plata(c) + ' · ' + f.entrega.value + ' · ' + (z === 'amba' ? 'AMBA' : 'Resto del país') : 'Retiro en Pilar (gratis)'),
+             'TOTAL A TRANSFERIR: ' + (s == null ? 'a confirmar' : plata(s + c)),
+             '', 'Nombre: ' + f.nombre.value.trim(), 'Celular: ' + f.tel.value.trim(), 'Email: ' + f.mail.value.trim(), 'Entrega: ' + f.entrega.value])
+    .concat(envio() ? [(entrega() === 'Envío a domicilio' ? 'Dirección: ' + f.dir.value.trim() + ', ' : (f.suc.value.trim() ? 'Sucursal preferida: ' + f.suc.value.trim() + ' · ' : '')) + f.loc.value.trim() + ' (CP ' + f.cp.value.trim() + '), ' + f.prov.value] : [])
     .concat(['Pago: ' + f.pago.value]).concat(f.nota.value.trim() ? ['Nota: ' + f.nota.value.trim()] : []).join('\n');
 }
 function terminar(txt, enviado){
@@ -927,6 +974,7 @@ function terminar(txt, enviado){
   location.hash = '#pedido-listo';
 }
 form.addEventListener('submit', async e => {
+  if (CONFIG.preventaAgotada) { e.preventDefault(); return; }
   e.preventDefault();
   if (!lineas().length || !validar()) return;
   const txt = textoPedido(), boton = $('#confirmar');
