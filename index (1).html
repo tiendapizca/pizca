@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pizca · Sudokus en papel</title>
-<meta name="description" content="Sudokus en papel para soltar el teléfono un rato. Edición Roja: 70 sudokus de bolsillo. Preventa abierta.">
+<meta name="description" content="Sudokus en papel para soltar el teléfono un rato. Edición Roja: 70 sudokus de bolsillo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,800;1,400;1,500&family=Square+Peg&display=swap">
@@ -449,7 +449,7 @@ header .wrap{grid-template-columns:1fr auto 1fr}
   <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5"/></symbol>
 </svg>
 
-<div class="aviso">Preventa abierta · Envíos a todo el país</div>
+<div class="aviso">Envíos a todo el país · Retiro en Pilar</div>
 <header>
   <div class="wrap">
     <nav class="nav-izq" aria-label="Principal">
@@ -491,14 +491,14 @@ header .wrap{grid-template-columns:1fr auto 1fr}
         <p class="mano rv">(un cuadernito para soltar el teléfono)</p>
         <h1 class="rv d1">Menos pantalla, más papel.</h1>
         <p class="bajada rv d2">Hice un libro de sudokus chiquito, para que viva en tu cartera. Son 70 sudokus en tres niveles, con unas pausas que te enseñan a destrabarte. Es lo que agarro cuando quiero dejar de pensar en todo un rato.</p>
-        <div class="acciones rv d3"><a class="btn" href="#libro">Reservá el tuyo · <span data-precio></span></a><a class="btn borde" href="#jugar">Probá uno</a></div>
-        <p class="confianza rv d4">Preventa abierta · Envíos a todo el país · Retiro en Pilar</p>
+        <div class="acciones rv d3"><a class="btn" href="#libro">Comprar · <span data-precio></span></a><a class="btn borde" href="#jugar">Probá uno</a></div>
+        <p class="confianza rv d4">Envíos a todo el país · Retiro en Pilar</p>
       </div>
       <div class="escena" data-escena><div class="flota"><div class="libro3d" data-libro><div class="atras"></div><div class="lomo"></div><div class="canto"></div><div class="arriba"></div><div class="abajo"></div><div class="frente"></div></div></div><div class="sombra-piso"></div></div>
     </div>
   </div>
 
-  <div class="cinta" aria-hidden="true"><div class="pista-cinta"><span>70 sudokus</span><span>(en preventa)</span><span>tres niveles</span><span>(con lápiz)</span><span>tamaño bolsillo</span><span>(sin notificaciones)</span><span>pausas con técnicas</span><span>(un rato para vos)</span><span>70 sudokus</span><span>(en preventa)</span><span>tres niveles</span><span>(con lápiz)</span><span>tamaño bolsillo</span><span>(sin notificaciones)</span><span>pausas con técnicas</span><span>(un rato para vos)</span></div></div>
+  <div class="cinta" aria-hidden="true"><div class="pista-cinta"><span>70 sudokus</span><span>(en papel)</span><span>tres niveles</span><span>(con lápiz)</span><span>tamaño bolsillo</span><span>(sin notificaciones)</span><span>pausas con técnicas</span><span>(un rato para vos)</span><span>70 sudokus</span><span>(en papel)</span><span>tres niveles</span><span>(con lápiz)</span><span>tamaño bolsillo</span><span>(sin notificaciones)</span><span>pausas con técnicas</span><span>(un rato para vos)</span></div></div>
 
   <div class="dias">
     <div class="wrap">
@@ -584,13 +584,13 @@ header .wrap{grid-template-columns:1fr auto 1fr}
       <div class="info">
         <p class="mano">(lo primero que sale)</p>
         <h1 class="titulo">Sudokus<br>Edición Roja</h1>
-        <p class="precio"><span data-precio></span> <span class="preventa">Preventa</span></p>
-        <p class="aviso-preventa">Estamos imprimiendo la primera tirada. Reservás el tuyo ahora y te avisamos por mail cuando sale para despacharlo o coordinar el retiro.</p>
+        <p class="precio"><span data-precio></span> <span class="preventa" hidden></span></p>
+        <p class="aviso-preventa" hidden></p>
         <p class="desc">Un libro para jugar en papel. Dejá el teléfono, agarrá un lápiz y regalate un rato. Todos tienen una sola solución y se resuelven sin adivinar: la dificultad la da el tiempo, no los trucos.</p>
         <ul class="datos"><li><span class="coronas" data-nivel="1"></span> 16 fáciles</li><li><span class="coronas" data-nivel="2"></span> 36 medios</li><li><span class="coronas" data-nivel="3"></span> 18 difíciles</li></ul>
         <div class="compra">
           <div class="cantidad" aria-label="Cantidad"><button id="menos" aria-label="Uno menos">−</button><output id="cant">1</output><button id="mas" aria-label="Uno más">+</button></div>
-          <button class="btn" id="agregar">Reservar</button>
+          <button class="btn" id="agregar">Agregar al carrito</button>
         </div>
         <p class="agregado" id="agregado" role="status"></p>
         <div class="calc-envio">
@@ -600,7 +600,7 @@ header .wrap{grid-template-columns:1fr auto 1fr}
         </div>
         <div>
           <details open><summary>Detalles</summary><ul><li>Tamaño B6 · 12,7 × 18 cm · 80 páginas</li><li>70 sudokus: 16 fáciles, 36 medios, 18 difíciles</li><li>Pausas con técnicas antes de los niveles medio y difícil</li><li>Soluciones al final</li></ul></details>
-          <details><summary>Envíos</summary><p>Por Correo Argentino a todo el país. A sucursal: AMBA $6.500, resto del país $9.000. A domicilio: AMBA $10.000, resto del país $13.000. Retiro en Pilar, gratis. Si pedís más de un libro, van en el mismo paquete y pagás un solo envío.</p></details>
+          <details><summary>Envíos</summary><p>Por Correo Argentino a todo el país. A sucursal: AMBA $6.500, resto del país $9.000. A domicilio: AMBA $9.500, resto del país $13.000. Retiro en Pilar, gratis. Si pedís más de un libro, van en el mismo paquete y pagás un solo envío.</p></details>
           <details><summary>Pagos</summary><p>Solo por transferencia. Cuando nos llega tu pedido te mandamos el alias por mail.</p></details>
         </div>
       </div>
@@ -611,7 +611,7 @@ header .wrap{grid-template-columns:1fr auto 1fr}
 <!-- CHECKOUT -->
 <section class="ventana" data-v="checkout" aria-label="Finalizar compra">
   <div class="wrap">
-    <div class="cabecera"><p class="mano">(casi listo)</p><h1 class="titulo">Tu reserva</h1></div>
+    <div class="cabecera"><p class="mano">(casi listo)</p><h1 class="titulo">Tu pedido</h1></div>
     <div id="checkout-vacio" class="vacio" hidden><p>Tu carrito está vacío.</p><p style="margin-top:18px"><a class="btn" href="#libro">Ver el libro</a></p></div>
     <form class="checkout" id="form" novalidate>
       <div>
@@ -659,8 +659,8 @@ header .wrap{grid-template-columns:1fr auto 1fr}
           <div class="linea-total"><span>Envío</span><span id="r-envio">Elegí la entrega</span></div>
           <div class="linea-total grande"><span>Total</span><b id="r-total"></b></div>
         </div>
-        <button class="btn ancho" type="submit" id="confirmar">Confirmar reserva</button>
-        <p class="nota" id="nota-envio">Es una preventa: te escribimos por mail con el alias para transferir y te avisamos cuando sale el libro.</p>
+        <button class="btn ancho" type="submit" id="confirmar">Confirmar pedido</button>
+        <p class="nota" id="nota-envio">Te escribimos por mail con el alias para transferir. Cuando nos llega la transferencia, lo despachamos.</p>
       </div></aside>
     </form>
   </div>
@@ -672,7 +672,7 @@ header .wrap{grid-template-columns:1fr auto 1fr}
     <div class="caja" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px">
       <p class="mano" id="listo-mano">(¡gracias!)</p>
       <h1 class="titulo" style="font-size:clamp(34px,5vw,52px)" id="listo-tit">Recibimos tu pedido</h1>
-      <p class="ital" style="margin:0;font-size:19px" id="listo-txt">Te escribimos por mail con el alias para transferir. Cuando sale el libro, te avisamos.</p>
+      <p class="ital" style="margin:0;font-size:19px" id="listo-txt">Te escribimos por mail con el alias para transferir. Cuando nos llega la transferencia, lo despachamos.</p>
       <div class="pedido-txt" id="pedido-txt"></div>
       <div class="acciones" id="listo-acciones"></div>
     </div>
@@ -772,9 +772,8 @@ header .wrap{grid-template-columns:1fr auto 1fr}
     <div class="cabecera"><p class="mano">(ayuda)</p><h1 class="titulo">Envíos y pagos</h1></div>
     <div class="faq">
       <h2>(cómo comprar)</h2>
-      <details open><summary>¿Cómo hago un pedido?</summary><p>Agregás el libro al carrito, completás tus datos y tocás “Confirmar reserva”. Te escribimos por mail con el alias para transferir.</p></details>
+      <details open><summary>¿Cómo hago un pedido?</summary><p>Agregás el libro al carrito, completás tus datos y tocás “Confirmar pedido”. Te escribimos por mail con el alias para transferir.</p></details>
       <details><summary>¿Cómo pago?</summary><p>Solo por transferencia. El alias te lo mandamos por mail cuando recibimos tu pedido.</p></details>
-      <details><summary>¿Qué es la preventa?</summary><p>Estamos imprimiendo la primera tirada. Si reservás ahora, te guardamos el tuyo y te avisamos por mail apenas sale para despacharlo o coordinar el retiro.</p></details>
       <h2>(envíos)</h2>
       <details><summary>¿Hacen envíos?</summary><p>Sí, por Correo Argentino a todo el país. El costo lo paga quien compra y te lo pasamos al coordinar.</p></details>
       <details><summary>¿Se puede retirar?</summary><p>Sí, en Pilar. Coordinamos día y lugar por mail.</p></details>
@@ -803,11 +802,12 @@ const CONFIG = {
   email: 'tienda.pizca@gmail.com',          // el mail de Pizca, donde llegan los pedidos
   web3formsKey: 'eb1f417a-6cd2-48d2-a6f8-8e1c8e1ac87d',   // la "Access Key" de web3forms.com (gratis). Con esto el pedido llega solo al mail.
   instagram: 'pizca_arg',      // usuario sin @
-  preventaAgotada: false,
-  envios: { sucursal: { amba: 6500, resto: 9000 }, domicilio: { amba: 10000, resto: 13000 } },  // precios de envío      // cuando llegues a las 45 reservas, cambiá false por true: se cierran las reservas
+  scriptUrl: 'https://script.google.com/macros/s/AKfycbyqRDAK5M21npWOGuk0OKiXddg85u5re2HZzHKHaLFQrsztDxW7B3fSa6eG0gcZByWt/exec',              // dirección de la planilla de Google (Apps Script). Vacía = se usa Web3Forms
+  agotado: false,             // cuando se terminen los libros, cambiá false por true: se cierran las compras
+  envios: { sucursal: { amba: 6500, resto: 9000 }, domicilio: { amba: 9500, resto: 13000 } },  // precios de envío
 };
 const PRODUCTOS = [
-  { id:'sudoku-roja', nombre:'Sudokus Edición Roja', meta:'Preventa · 70 sudokus · B6 · 80 páginas', precio:16500 /* null = "a confirmar" */, img:'img/tapa.jpg' },
+  { id:'sudoku-roja', nombre:'Sudokus Edición Roja', meta:'70 sudokus · B6 · 80 páginas', precio:16500 /* null = "a confirmar" */, img:'img/tapa.jpg' },
 ];
 
 /* ===== Utilidades ===== */
@@ -891,19 +891,28 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarCarrit
 let cant = 1;
 const pintarCant = () => $('#cant').textContent = cant;
 $('#menos').addEventListener('click', () => { cant = Math.max(1, cant - 1); pintarCant(); });
-$('#mas').addEventListener('click', () => { cant = Math.min(5, cant + 1); pintarCant(); });
+$('#mas').addEventListener('click', () => { cant = Math.min(typeof maxCompra === 'number' ? maxCompra : 5, cant + 1); pintarCant(); });
 $('#agregar').addEventListener('click', () => {
   cambiar('sudoku-roja', cant);
   $('#agregado').textContent = (cant === 1 ? 'Agregaste 1 libro' : 'Agregaste ' + cant + ' libros') + ' al carrito.';
   cant = 1; pintarCant(); abrirCarrito();
 });
 
-/* ===== Preventa agotada ===== */
-if (CONFIG.preventaAgotada) {
-  const b = $('#agregar'); b.disabled = true; b.textContent = 'Preventa agotada'; b.style.opacity = '.5'; b.style.cursor = 'default';
-  document.querySelectorAll('.precio .preventa').forEach(el => el.textContent = 'Agotada');
-  document.querySelectorAll('.aviso-preventa').forEach(el => el.textContent = 'Se completaron todas las reservas de la preventa. Seguinos en @' + CONFIG.instagram + ' para enterarte cuando vuelva a haber.');
-  const c = $('#confirmar'); if (c) { c.disabled = true; c.textContent = 'Preventa agotada'; }
+/* ===== Agotado ===== */
+function marcarAgotado(){
+  const b = $('#agregar'); b.disabled = true; b.textContent = 'Agotado'; b.style.opacity = '.5'; b.style.cursor = 'default';
+  document.querySelectorAll('.precio .preventa').forEach(el => { el.hidden = false; el.textContent = 'Agotado'; });
+  document.querySelectorAll('.aviso-preventa').forEach(el => { el.hidden = false; el.textContent = 'Se terminaron los ejemplares de esta edición. Seguinos en @' + CONFIG.instagram + ' para enterarte cuando vuelva a haber.'; });
+  const c = $('#confirmar'); if (c) { c.disabled = true; c.textContent = 'Agotado'; }
+}
+if (CONFIG.agotado) marcarAgotado();
+let maxCompra = 5;
+if (CONFIG.scriptUrl) {
+  fetch(CONFIG.scriptUrl).then(r => r.json()).then(j => {
+    if (!j || !j.ok) return;
+    if (j.disponibles <= 0) { CONFIG.agotado = true; marcarAgotado(); }
+    else maxCompra = Math.min(5, j.disponibles);
+  }).catch(() => {});
 }
 
 /* ===== Checkout ===== */
@@ -983,7 +992,7 @@ function validar(){
 function textoPedido(){
   const f = form.elements, s = subtotal(), c = costoEnvio() || 0, z = zona();
   const cantLibros = lineas().reduce((a, l) => a + l.q, 0);
-  return ['Reserva en Pizca (preventa)', '']
+  return ['Pedido en Pizca', '']
     .concat(lineas().map(l => '• ' + l.q + ' × ' + l.p.nombre + (l.p.precio != null ? ' (' + plata(l.p.precio * l.q) + ')' : '')))
     .concat(['', 'Libros: ' + cantLibros + ' · ' + (s == null ? 'a confirmar' : plata(s)),
              'Envío: ' + (envio() ? plata(c) + ' · ' + f.entrega.value + ' · ' + (z === 'amba' ? 'AMBA' : 'Resto del país') : 'Retiro en Pilar (gratis)'),
@@ -997,8 +1006,8 @@ function terminar(txt, enviado){
   $('#pedido-txt').textContent = txt;
   const acc = $('#listo-acciones'); acc.innerHTML = '';
   if (enviado) {
-    $('#listo-mano').textContent = '(¡gracias!)'; $('#listo-tit').textContent = 'Tu reserva está hecha';
-    $('#listo-txt').textContent = 'Te escribimos por mail con el alias para transferir. Cuando sale el libro, te avisamos.';
+    $('#listo-mano').textContent = '(¡gracias!)'; $('#listo-tit').textContent = 'Recibimos tu pedido';
+    $('#listo-txt').textContent = 'Te escribimos por mail con el alias para transferir. Cuando nos llega la transferencia, lo despachamos.';
   } else {
     $('#listo-mano').textContent = '(último paso)'; $('#listo-tit').textContent = 'Mandanos tu pedido';
     $('#listo-txt').textContent = CONFIG.email ? 'Se abrió tu mail con el pedido escrito. Si no se abrió, copialo y mandalo a ' + CONFIG.email + '.' : 'Copiá el pedido y mandalo por mensaje directo.';
@@ -1010,23 +1019,41 @@ function terminar(txt, enviado){
       navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copiado'; }).catch(() => { const r = document.createRange(); r.selectNodeContents($('#pedido-txt')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Seleccionado: copialo'; });
     });
   }
-  carrito = {}; pintarCarrito(); form.reset(); syncEnvio();
+  carrito = {}; guardar(); pintarCarrito(); form.reset(); syncEnvio();
   location.hash = '#pedido-listo';
 }
 form.addEventListener('submit', async e => {
-  if (CONFIG.preventaAgotada) { e.preventDefault(); return; }
+  if (CONFIG.agotado) { e.preventDefault(); return; }
   e.preventDefault();
   if (!lineas().length || !validar()) return;
   const txt = textoPedido(), boton = $('#confirmar');
+  if (CONFIG.scriptUrl) {
+    const f = form.elements;
+    const datos = { nombre: f.nombre.value.trim(), tel: f.tel.value.trim(), mail: f.mail.value.trim(), cantidad: lineas().reduce((a, l) => a + l.q, 0),
+      entrega: entrega(), cp: f.cp.value.trim(), loc: f.loc.value.trim(), prov: f.prov.value, dir: f.dir.value.trim(), suc: f.suc.value.trim(), nota: f.nota.value.trim() };
+    boton.disabled = true; boton.textContent = 'Enviando…';
+    try {
+      const r = await fetch(CONFIG.scriptUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) });
+      const j = await r.json();
+      boton.disabled = false; boton.textContent = 'Confirmar pedido';
+      if (j.ok) { terminar(txt.replace('Pedido en Pizca', 'Pedido ' + j.nro + ' en Pizca'), true); $('#listo-txt').textContent = 'Te mandamos un mail con el alias y el total a transferir. Si no lo ves en unos minutos, fijate en spam.'; return; }
+      if (j.agotado) {
+        $('#err-entrega').textContent = j.disponibles > 0 ? 'Solo quedan ' + j.disponibles + ' libros. Bajá la cantidad para seguir.' : 'Se terminaron los libros de esta edición.';
+        if (j.disponibles <= 0) { CONFIG.agotado = true; marcarAgotado(); }
+        return;
+      }
+      if (j.error === 'cp') { $('#err-cp').textContent = 'Revisá el código postal.'; return; }
+    } catch (err) { boton.disabled = false; boton.textContent = 'Confirmar pedido'; }
+  }
   if (CONFIG.web3formsKey) {
     boton.disabled = true; boton.textContent = 'Enviando…';
     try {
       const r = await fetch('https://api.web3forms.com/submit', { method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
-        body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject:'Nueva reserva (preventa) · Pizca', from_name:'Pizca web', replyto: form.elements.mail.value.trim(), message: txt }) });
+        body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject:'Nuevo pedido · Pizca', from_name:'Pizca web', replyto: form.elements.mail.value.trim(), message: txt }) });
       const j = await r.json();
-      boton.disabled = false; boton.textContent = 'Confirmar reserva';
+      boton.disabled = false; boton.textContent = 'Confirmar pedido';
       if (j.success) return terminar(txt, true);
-    } catch (err) { boton.disabled = false; boton.textContent = 'Confirmar reserva'; }
+    } catch (err) { boton.disabled = false; boton.textContent = 'Confirmar pedido'; }
   }
   if (CONFIG.email) location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Pedido Pizca') + '&body=' + encodeURIComponent(txt);
   terminar(txt, false);
